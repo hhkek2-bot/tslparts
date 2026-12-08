@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --tsl-blue: #0b3b75;
+  --tsl-blue-deep: #072852;
+  --tsl-black: #111418;
+  --tsl-gold: #e0b422;
+  --tsl-gold-hover: #c89d18;
+  --tsl-silver-surface: #f1f4f8;
+  --tsl-silver-border: #d0d7e2;
+  --tsl-silver-muted: #525d6b;
+  --tsl-white: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--tsl-white);
+  color: var(--tsl-black);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-barlow), "Helvetica Neue", Arial, ui-sans-serif, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.tsl-oem-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(208, 215, 226, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(208, 215, 226, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
