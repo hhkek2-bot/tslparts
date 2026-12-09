@@ -7,6 +7,7 @@ import { mediaAssets } from "@/data/media";
 import { partCategories } from "@/data/categories";
 import { getPublicParts } from "@/data/parts";
 import { getPublicMachines } from "@/data/machines";
+import { blogArticles } from "@/data/blogs";
 import { homeFaqs } from "@/data/faqs";
 import { buildFaqJsonLd, buildPageMetadata } from "@/lib/seo";
 import { PartsSearchBar } from "@/components/PartsSearchBar";
@@ -17,13 +18,14 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 export const metadata = buildPageMetadata({
   title: "TSL Parts & Machinery | Mini Excavator Specialists in Malaysia",
   description:
-    "Used spare parts, used and reconditioned mini excavators, servicing, repairs and rental from Batu Caves, Selangor. Parts enquiries welcome from across Malaysia, including Sabah and Sarawak.",
+    "Spare parts, used and reconditioned mini excavators, workshop repairs and rental from Batu Caves, Selangor. Parts enquiries welcome across Malaysia, including Sabah and Sarawak.",
   path: "/",
 });
 
 export default function HomePage() {
   const publicParts = getPublicParts();
   const publicMachines = getPublicMachines();
+  const featuredGuides = blogArticles.slice(0, 3);
   const faqJsonLd = buildFaqJsonLd(homeFaqs);
 
   const entryPoints = [
@@ -38,8 +40,8 @@ export default function HomePage() {
       href: "/used-mini-excavators/",
     },
     {
-      title: "Servicing & Repairs",
-      description: "Workshop & fault assessment",
+      title: "Repairs",
+      description: "Batu Caves workshop & checks",
       href: "/mini-excavator-repair/",
     },
     {
@@ -56,8 +58,8 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      {/* B. Full-Width Minimalist Hero Banner */}
-      <section className="relative min-h-[540px] overflow-hidden bg-[#111418] text-white lg:min-h-[600px]">
+      {/* Hero Banner */}
+      <section className="relative min-h-[520px] overflow-hidden bg-[#111418] text-white lg:min-h-[580px]">
         {mediaAssets.heroExcavator.src && (
           <Image
             src={mediaAssets.heroExcavator.src}
@@ -69,11 +71,11 @@ export default function HomePage() {
           />
         )}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#111418]/88 via-[#111418]/50 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[#111418]/90 via-[#111418]/55 to-transparent"
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto flex min-h-[540px] max-w-[1280px] items-center px-4 py-16 sm:px-6 lg:min-h-[600px]">
+        <div className="relative mx-auto flex min-h-[520px] max-w-[1280px] items-center px-4 py-16 sm:px-6 lg:min-h-[580px]">
           <div className="max-w-2xl space-y-6">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#E0B422] sm:text-sm">
               Batu Caves, Selangor · {siteConfig.shortName}
@@ -84,16 +86,18 @@ export default function HomePage() {
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-[#F1F5F9] sm:text-lg">
-              Used spare parts, used and reconditioned mini excavators, servicing, repairs and rental.
+              Spare parts, used and reconditioned mini excavators, workshop repairs, and rental.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 sm:gap-5 pt-1">
-              <Link
-                href="/find-my-part/"
+            <div className="flex flex-wrap items-center gap-4 pt-1 sm:gap-5">
+              <a
+                href={siteConfig.contacts.parts.whatsappBaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded bg-[#E0B422] px-7 py-3.5 text-base font-bold text-[#111418] transition-colors hover:bg-[#C89D18]"
               >
-                Find My Part
-              </Link>
+                WhatsApp Parts (Ah Ming)
+              </a>
               <a
                 href={siteConfig.webstore.storeUrl}
                 target="_blank"
@@ -119,9 +123,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* C. Minimal Search & Open 4-Link Row */}
+      {/* Search & 4 Core Links */}
       <section className="bg-white py-10">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 space-y-10">
+        <div className="mx-auto max-w-[1280px] space-y-10 px-4 sm:px-6">
           <div className="mx-auto max-w-3xl">
             <PartsSearchBar />
           </div>
@@ -149,7 +153,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* D. Pure Picture-First Parts Gallery */}
+      {/* Spare Parts by Category */}
       <section className="border-t border-[#E2E6EC] bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
@@ -158,23 +162,15 @@ export default function HomePage() {
                 Spare Parts · Ah Ming ({siteConfig.contacts.parts.phoneDisplay})
               </p>
               <h2 className="mt-1 font-display text-3xl font-bold uppercase tracking-tight text-[#111418] sm:text-4xl">
-                Excavator Spare Parts by Category
+                Excavator Spare Parts
               </h2>
             </div>
-            <div className="flex flex-wrap items-center gap-6 text-sm font-semibold">
-              <Link
-                href="/excavator-parts-categories/"
-                className="text-[#0B3B75] hover:underline"
-              >
-                Parts &amp; Equipment Segregation →
-              </Link>
-              <Link
-                href="/spare-parts/"
-                className="text-[#374151] hover:text-[#111418]"
-              >
-                All Spare Parts →
-              </Link>
-            </div>
+            <Link
+              href="/spare-parts/"
+              className="text-sm font-semibold text-[#0B3B75] hover:underline"
+            >
+              All Spare Parts →
+            </Link>
           </div>
 
           <div className="mt-10 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -211,25 +207,25 @@ export default function HomePage() {
           <div className="mt-12 flex flex-col justify-between gap-4 border-t border-[#E2E6EC] pt-8 sm:flex-row sm:items-center">
             <div>
               <p className="text-lg font-bold text-[#111418]">
-                Not sure what the part is called? Send us a photo
+                Not sure of the part number? Send us a photo
               </p>
               <p className="text-sm text-[#374151]">
-                Send a photo of the part and machine nameplate to Ah Ming on WhatsApp.
+                Snap the part and machine nameplate on your phone and WhatsApp Ah Ming.
               </p>
             </div>
             <Link
               href="/find-my-part/"
               className="text-base font-semibold text-[#0B3B75] underline decoration-[#E0B422] decoration-2 underline-offset-4 hover:text-[#111418]"
             >
-              Open Photo Part-ID Guide →
+              See What Photos to Send →
             </Link>
           </div>
         </div>
       </section>
 
-      {/* E & F. Open Full-Width Photo Splits */}
+      {/* Featured Stock & Workshop */}
       <section className="bg-[#F6F7F9] py-16">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 space-y-20">
+        <div className="mx-auto max-w-[1280px] space-y-20 px-4 sm:px-6">
           {publicParts.length > 0 && (
             <div>
               <div className="flex items-end justify-between">
@@ -248,69 +244,28 @@ export default function HomePage() {
             </div>
           )}
 
-          {/* Machine Sales */}
-          <div>
-            {publicMachines.length > 0 ? (
-              <div className="space-y-6">
-                <div className="flex items-end justify-between">
-                  <h2 className="font-display text-3xl font-bold uppercase text-[#111418]">
-                    Used &amp; Reconditioned Mini Excavators
-                  </h2>
-                  <Link href="/used-mini-excavators/" className="text-sm font-semibold text-[#0B3B75] hover:underline">
-                    View All →
-                  </Link>
-                </div>
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {publicMachines.slice(0, 3).map((machine) => (
-                    <MachineCard key={machine.stockId} machine={machine} />
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <div className="grid items-center gap-10 lg:grid-cols-12">
-                <div className="lg:col-span-7">
-                  <div className="relative aspect-[16/10] overflow-hidden rounded bg-white">
-                    {mediaAssets.machinePlaceholder.src && (
-                      <Image
-                        src={mediaAssets.machinePlaceholder.src}
-                        alt={mediaAssets.machinePlaceholder.alt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 720px"
-                        className="object-cover"
-                      />
-                    )}
-                  </div>
-                </div>
-                <div className="space-y-4 lg:col-span-5">
+          {publicMachines.length > 0 && (
+            <div className="space-y-6">
+              <div className="flex items-end justify-between">
+                <div>
                   <p className="text-sm font-semibold uppercase tracking-wider text-[#0B3B75] tabular-nums">
                     Machine Sales · Miss Tan ({siteConfig.contacts.machines.phoneDisplay})
                   </p>
-                  <h2 className="font-display text-3xl font-bold uppercase tracking-tight text-[#111418] sm:text-4xl">
+                  <h2 className="mt-1 font-display text-3xl font-bold uppercase text-[#111418]">
                     Used &amp; Reconditioned Mini Excavators
                   </h2>
-                  <p className="text-base leading-relaxed text-[#374151]">
-                    Inspect units in person at our Batu Caves yard. Manufacture year, import year, reconditioning work, and meter readings are kept transparent on every enquiry.
-                  </p>
-                  <div className="flex flex-wrap items-center gap-5 pt-2 text-sm font-semibold">
-                    <a
-                      href={siteConfig.contacts.machines.whatsappBaseUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded bg-[#111418] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0B3B75]"
-                    >
-                      WhatsApp Miss Tan
-                    </a>
-                    <Link
-                      href="/used-mini-excavators/"
-                      className="text-base text-[#0B3B75] hover:underline"
-                    >
-                      View Yard Gallery →
-                    </Link>
-                  </div>
                 </div>
+                <Link href="/used-mini-excavators/" className="text-sm font-semibold text-[#0B3B75] hover:underline">
+                  View All →
+                </Link>
               </div>
-            )}
-          </div>
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {publicMachines.slice(0, 3).map((machine) => (
+                  <MachineCard key={machine.stockId} machine={machine} />
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Batu Caves Workshop */}
           <div className="grid items-center gap-10 border-t border-[#E2E6EC] pt-16 lg:grid-cols-12">
@@ -322,7 +277,7 @@ export default function HomePage() {
                 Servicing, Repairs &amp; Rental
               </h2>
               <p className="text-base leading-relaxed text-[#374151]">
-                Hydraulic troubleshooting, final drive and track work, cylinder resealing, and compact excavator rental—plus supporting capabilities for other excavators, dumpers, tractors, and forklifts.
+                Hydraulic repairs, final drive and track work, cylinder resealing, and mini excavator rental from our Batu Caves workshop. We also support other excavators, dumpers, tractors, and forklifts.
               </p>
               <div className="flex flex-wrap gap-6 pt-2 text-base font-semibold">
                 <Link
@@ -356,64 +311,70 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* G & H. Quiet Minimalist Coverage & Trade Band */}
+      {/* Practical Guides & Blog */}
       <section className="border-t border-[#E2E6EC] bg-white py-16">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 space-y-14">
-          <div className="flex flex-col justify-between gap-6 border-b border-[#E2E6EC] pb-12 lg:flex-row lg:items-center">
-            <div className="space-y-2">
+        <div className="mx-auto max-w-[1280px] space-y-10 px-4 sm:px-6">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
               <p className="text-sm font-semibold uppercase tracking-wider text-[#0B3B75]">
-                Trade &amp; Workshop Accounts
+                Practical Guides &amp; Blog
               </p>
-              <h2 className="font-display text-3xl font-bold uppercase tracking-tight text-[#111418]">
-                Buying Parts for Your Workshop or Customers?
+              <h2 className="mt-1 font-display text-3xl font-bold uppercase tracking-tight text-[#111418]">
+                Helpful Tips for Machine Owners &amp; Workshops
               </h2>
-              <p className="text-base text-[#374151]">
-                Send us your parts list, machine models and delivery location.
-              </p>
             </div>
-            <Link
-              href="/find-my-part/?type=trade"
-              className="inline-flex shrink-0 items-center justify-center rounded bg-[#0B3B75] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#111418]"
-            >
-              Request a Trade Quotation
+            <Link href="/blog/" className="text-sm font-semibold text-[#0B3B75] hover:underline">
+              View All Guides →
             </Link>
           </div>
 
-          <div className="space-y-6">
-            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-              <h2 className="font-display text-3xl font-bold uppercase text-[#111418]">
-                Delivery &amp; Service Coverage
-              </h2>
-              <Link href="/delivery/" className="text-sm font-semibold text-[#0B3B75] hover:underline">
-                Coverage Details →
-              </Link>
-            </div>
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                siteConfig.coverageStatements.partsDelivery,
-                siteConfig.coverageStatements.machineTransport,
-                siteConfig.coverageStatements.repairsCoverage,
-                siteConfig.coverageStatements.rentalMobilisation,
-              ].map((item) => (
-                <div key={item.title} className="space-y-2">
-                  <h3 className="text-sm font-bold uppercase tracking-wide text-[#0B3B75]">
-                    {item.title}
-                  </h3>
-                  <p className="text-base font-semibold text-[#111418]">{item.summary}</p>
-                  <p className="text-sm leading-relaxed text-[#374151]">{item.detail}</p>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredGuides.map((guide) => (
+              <Link
+                key={guide.slug}
+                href={`/blog/${guide.slug}/`}
+                className="group block space-y-3"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden rounded bg-[#F1F4F8]">
+                  <Image
+                    src={guide.coverImage}
+                    alt={guide.coverAlt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
                 </div>
-              ))}
-            </div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#0B3B75]">
+                  {guide.category} · {guide.readTime}
+                </p>
+                <h3 className="font-display text-xl font-bold leading-snug text-[#111418] group-hover:text-[#0B3B75]">
+                  {guide.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-[#374151]">
+                  {guide.summary}
+                </p>
+              </Link>
+            ))}
+          </div>
+
+          <div className="flex flex-col justify-between gap-4 border-t border-[#E2E6EC] pt-8 text-sm text-[#374151] sm:flex-row sm:items-center">
+            <p>
+              <strong className="text-[#111418]">Malaysia-Wide Parts Delivery:</strong>{" "}
+              {siteConfig.coverageStatements.partsEnquiryHeadline}
+            </p>
+            <Link href="/delivery/" className="shrink-0 font-semibold text-[#0B3B75] hover:underline">
+              Delivery &amp; Yard Info →
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* I. Minimalist FAQs & Direct Contacts */}
+      {/* Questions & Direct Contacts */}
       <section className="border-t border-[#E2E6EC] bg-[#F6F7F9] py-16">
         <div className="mx-auto grid max-w-[1280px] gap-12 px-4 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-display text-3xl font-bold uppercase tracking-tight text-[#111418]">
-              Practical Questions
+              Common Questions
             </h2>
             <div className="mt-6">
               <FaqAccordion items={homeFaqs} />

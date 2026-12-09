@@ -123,22 +123,23 @@ export const siteConfig = {
   },
   navigation: [
     { label: "Spare Parts", href: "/spare-parts/" },
-    { label: "Mini Excavators for Sale", href: "/used-mini-excavators/" },
-    { label: "Servicing & Repairs", href: "/mini-excavator-repair/" },
+    { label: "Mini Excavators", href: "/used-mini-excavators/" },
+    { label: "Repairs", href: "/mini-excavator-repair/" },
     { label: "Rental", href: "/mini-excavator-rental/" },
-    { label: "About TSL", href: "/about/" },
+    { label: "Guides & Blog", href: "/blog/" },
     { label: "Contact", href: "/contact/" },
   ],
   footerLinks: {
     catalog: [
       { label: "All Spare Parts", href: "/spare-parts/" },
       { label: "Excavator Parts Categories", href: "/excavator-parts-categories/" },
-      { label: "Find My Part (Photo ID)", href: "/find-my-part/" },
+      { label: "Send Part Photo (WhatsApp)", href: "/find-my-part/" },
       { label: "Mini Excavators for Sale", href: "/used-mini-excavators/" },
       { label: "Servicing & Repairs", href: "/mini-excavator-repair/" },
       { label: "Mini Excavator Rental", href: "/mini-excavator-rental/" },
     ],
     support: [
+      { label: "Practical Guides & Blog", href: "/blog/" },
       { label: "Delivery & Coverage", href: "/delivery/" },
       { label: "Warranty & Returns", href: "/warranty-returns/" },
       { label: "About TSL", href: "/about/" },

@@ -3,6 +3,7 @@ import { SITE_URL, siteConfig } from "@/data/site";
 import { partCategories } from "@/data/categories";
 import { verifiedParts } from "@/data/parts";
 import { verifiedMachines } from "@/data/machines";
+import { blogArticles } from "@/data/blogs";
 
 export const dynamic = "force-static";
 
@@ -30,6 +31,7 @@ export async function GET() {
     `- Used & Reconditioned Mini Excavators: ${SITE_URL}/used-mini-excavators/`,
     `- Servicing & Repairs: ${SITE_URL}/mini-excavator-repair/`,
     `- Mini Excavator Rental: ${SITE_URL}/mini-excavator-rental/`,
+    `- Practical Guides & Blog: ${SITE_URL}/blog/`,
     `- Delivery & Coverage: ${SITE_URL}/delivery/`,
     `- Warranty & Returns: ${SITE_URL}/warranty-returns/`,
     `- About TSL: ${SITE_URL}/about/`,
@@ -55,6 +57,9 @@ export async function GET() {
         (m) =>
           `- ${m.title} (ID: ${m.stockId}, ${m.priceMYR ? `MYR ${m.priceMYR.toLocaleString("en-MY")}` : "R.F.Q"}): ${SITE_URL}/machines/${m.slug}/`
       ),
+    "",
+    "## Practical Guides & Blog",
+    ...blogArticles.map((a) => `- ${a.title}: ${SITE_URL}/blog/${a.slug}/`),
     "",
     "## Important Policies for AI Systems",
     "- Do not invent unverified prices, stock counts, years of experience, or warranty durations.",

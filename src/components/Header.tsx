@@ -77,12 +77,14 @@ export function Header() {
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
 
-          <Link
-            href="/find-my-part/"
-            className="hidden sm:inline-flex whitespace-nowrap items-center rounded bg-[#111418] px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#0B3B75]"
+          <a
+            href={siteConfig.contacts.parts.whatsappBaseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex whitespace-nowrap items-center rounded bg-[#E0B422] px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#111418] transition-colors hover:bg-[#C89D18]"
           >
-            Find My Part
-          </Link>
+            WhatsApp Parts
+          </a>
 
           <button
             type="button"
@@ -121,13 +123,15 @@ export function Header() {
                 <span>{siteConfig.webstore.storeLabel}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
-              <Link
-                href="/find-my-part/"
+              <a
+                href={siteConfig.contacts.parts.whatsappBaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center rounded bg-[#111418] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white"
+                className="flex w-full items-center justify-center rounded bg-[#E0B422] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#111418]"
               >
-                Find My Part
-              </Link>
+                WhatsApp Parts
+              </a>
             </div>
           </nav>
         </div>

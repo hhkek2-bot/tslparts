@@ -3,6 +3,7 @@ import { IS_PREVIEW_NOINDEX, SITE_URL } from "@/data/site";
 import { partCategories } from "@/data/categories";
 import { verifiedParts } from "@/data/parts";
 import { verifiedMachines } from "@/data/machines";
+import { blogArticles } from "@/data/blogs";
 
 export const dynamic = "force-static";
 
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/used-mini-excavators/",
     "/mini-excavator-repair/",
     "/mini-excavator-rental/",
+    "/blog/",
     "/find-my-part/",
     "/delivery/",
     "/warranty-returns/",
@@ -65,6 +67,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.75,
       });
     });
+
+  blogArticles.forEach((article) => {
+    entries.push({
+      url: `${SITE_URL}/blog/${article.slug}/`,
+      lastModified: new Date(article.publishedAt),
+      changeFrequency: "monthly",
+      priority: 0.75,
+    });
+  });
 
   return entries;
 }

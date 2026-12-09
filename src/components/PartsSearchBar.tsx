@@ -12,7 +12,7 @@ interface PartsSearchBarProps {
 
 export function PartsSearchBar({
   initialQuery = "",
-  placeholder = "Search part name, part number, brand or model (e.g. final drive, hydraulic pump, PC20)...",
+  placeholder = "Search parts or machine model (e.g. travel motor, PC20, rubber track)...",
   buttonLabel = "Search",
 }: PartsSearchBarProps) {
   const router = useRouter();

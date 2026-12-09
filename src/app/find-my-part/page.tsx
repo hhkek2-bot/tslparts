@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import type { Metadata } from "next";
 import { siteConfig } from "@/data/site";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -6,16 +6,16 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FindMyPartClient } from "@/components/FindMyPartClient";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Find My Part | Photo Part Identification & Trade Quotation",
+  title: "Send Part Photo | WhatsApp Parts Enquiry",
   description:
-    "Not sure of the spare part number? Send your machine model, symptoms or 3 quick photos to Ah Ming on WhatsApp. Parts enquiries welcome across Malaysia including Sabah and Sarawak.",
+    "Not sure of the spare part number? Snap 3 quick photos on your phone and WhatsApp Ah Ming (+60 16-337 1616). Parts enquiries welcome across Malaysia including Sabah and Sarawak.",
   path: "/find-my-part/",
 });
 
 export default function FindMyPartPage() {
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Find My Part", path: "/find-my-part/" },
+    { name: "Send Part Photo", path: "/find-my-part/" },
   ]);
 
   return (
@@ -26,32 +26,19 @@ export default function FindMyPartPage() {
       />
 
       <div>
-        <Breadcrumbs items={[{ label: "Find My Part" }]} />
-        <p className="text-xs font-bold uppercase tracking-widest text-[#525D6B]">
-          Parts Identification &amp; Sourcing · {siteConfig.contacts.parts.contactName} ({siteConfig.contacts.parts.phoneDisplay})
+        <Breadcrumbs items={[{ label: "Send Part Photo" }]} />
+        <p className="text-xs font-bold uppercase tracking-widest text-[#0B3B75] tabular-nums">
+          Spare Parts · {siteConfig.contacts.parts.contactName} ({siteConfig.contacts.parts.phoneDisplay})
         </p>
         <h1 className="mt-1 font-display text-4xl font-extrabold uppercase tracking-tight text-[#111418] sm:text-5xl">
-          Find My Part or Request a Trade Quotation
+          Not Sure of the Part Number? Send Us a Photo
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#374151] sm:text-base">
-          Know the part number, or only have a broken component on site? Fill in what you know below—leave unknown details blank—and continue directly in WhatsApp with Ah Ming. {siteConfig.coverageStatements.partsEnquiryHeadline}
-        </p>
-        <p className="mt-2 text-sm text-[#374151]">
-          Prefer instant automated lookup?{" "}
-          <a
-            href={siteConfig.webstore.aiAgentUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-[#0B3B75] underline decoration-[#E0B422] decoration-2 underline-offset-4 hover:text-[#111418]"
-          >
-            Ask {siteConfig.webstore.aiAgentLabel} →
-          </a>
+        <p className="mt-2 max-w-2xl text-base leading-relaxed text-[#374151]">
+          You don&apos;t need to guess part codes. Snap a few photos on your phone and send them to Ah Ming on WhatsApp—we check stock and reply directly. {siteConfig.coverageStatements.partsEnquiryHeadline}
         </p>
       </div>
 
-      <Suspense fallback={<div className="p-6 text-sm text-[#525D6B]">Loading form...</div>}>
-        <FindMyPartClient />
-      </Suspense>
+      <FindMyPartClient />
     </div>
   );
 }
