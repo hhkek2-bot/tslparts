@@ -36,8 +36,13 @@ export const siteConfig = {
     facebookLabel: "@Tsl Parts & Machinery Sdn Bnd",
   },
   webstore: {
-    storeUrl: "https://tslmachineryparts.antbuildz.com/",
-    aiAgentUrl: "https://tslmachineryparts.antbuildz.com/ai",
+    storeUrl: "https://store.tslparts.com/",
+    storeLabel: "Webstore",
+    aiAgentId: "6a4707e984cff052a78cf8f2",
+    aiAgentName: "TSL Equipment & Parts Assistant",
+    aiAgentUrl: "https://store.tslparts.com/ai?agent=6a4707e984cff052a78cf8f2",
+    aiAgentEmbedUrl:
+      "https://store.tslparts.com/ai/embed?agent=6a4707e984cff052a78cf8f2&embed=1",
     aiAgentLabel: "TSL Equipment & Parts AI Assistant",
   },
   address: {

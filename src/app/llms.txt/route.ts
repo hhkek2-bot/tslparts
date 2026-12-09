@@ -18,6 +18,7 @@ export async function GET() {
     `- Mini Excavator Sales (Miss Tan): ${siteConfig.contacts.machines.phoneDisplay} | WhatsApp: ${siteConfig.contacts.machines.whatsappBaseUrl}`,
     `- Servicing, Repairs & Rental Office: ${siteConfig.contacts.office.phoneDisplay} | Email: ${siteConfig.contacts.office.email}`,
     `- Facebook: ${siteConfig.social.facebookLabel}`,
+    `- Online Webstore: ${siteConfig.webstore.storeUrl}`,
     `- TSL AI Assistant: ${siteConfig.webstore.aiAgentUrl}`,
     `- Parts Coverage: ${siteConfig.coverageStatements.partsEnquiryHeadline}`,
     "",

@@ -64,6 +64,16 @@ export function Footer() {
               ))}
               <li>
                 <a
+                  href={siteConfig.webstore.storeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#E2E8F0] transition-colors hover:text-white"
+                >
+                  Online Webstore →
+                </a>
+              </li>
+              <li>
+                <a
                   href={siteConfig.webstore.aiAgentUrl}
                   target="_blank"
                   rel="noopener noreferrer"

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { useQuoteTray } from "./QuoteTrayProvider";
 
@@ -15,7 +15,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E2E6EC] bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-6 px-4 py-4 sm:px-6">
+      <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <Link
           href="/"
           className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111418]"
@@ -34,7 +34,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-6 xl:gap-8">
+        <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-6">
           {siteConfig.navigation.map((item) => {
             const isActive =
               pathname === item.href || pathname?.startsWith(item.href);
@@ -42,7 +42,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap text-sm xl:text-[15px] font-semibold transition-colors ${
+                className={`whitespace-nowrap text-sm font-semibold transition-colors ${
                   isActive
                     ? "text-[#0B3B75] underline decoration-[#E0B422] decoration-2 underline-offset-8"
                     : "text-[#374151] hover:text-[#111418]"
@@ -55,7 +55,7 @@ export function Header() {
         </nav>
 
         {/* Minimal Right Actions */}
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           {items.length > 0 && (
             <button
               type="button"
@@ -67,9 +67,19 @@ export function Header() {
             </button>
           )}
 
+          <a
+            href={siteConfig.webstore.storeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex whitespace-nowrap items-center gap-1 rounded border border-[#0B3B75] bg-white px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-[#0B3B75] transition-colors hover:bg-[#0B3B75] hover:text-white"
+          >
+            <span>{siteConfig.webstore.storeLabel}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+
           <Link
             href="/find-my-part/"
-            className="hidden sm:inline-flex whitespace-nowrap items-center rounded bg-[#111418] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#0B3B75]"
+            className="hidden sm:inline-flex whitespace-nowrap items-center rounded bg-[#111418] px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#0B3B75]"
           >
             Find My Part
           </Link>
@@ -77,7 +87,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center p-1.5 text-[#111418] lg:hidden"
+            className="inline-flex items-center justify-center p-1.5 text-[#111418] xl:hidden"
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
           >
@@ -88,7 +98,7 @@ export function Header() {
 
       {/* Mobile / Tablet Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#E2E6EC] bg-white px-4 py-4 lg:hidden">
+        <div className="border-t border-[#E2E6EC] bg-white px-4 py-4 xl:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
             {siteConfig.navigation.map((item) => (
               <Link
@@ -100,7 +110,17 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <div className="pt-3">
+            <div className="grid grid-cols-2 gap-2.5 pt-3">
+              <a
+                href={siteConfig.webstore.storeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="flex w-full items-center justify-center gap-1 rounded border border-[#0B3B75] bg-white px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#0B3B75]"
+              >
+                <span>{siteConfig.webstore.storeLabel}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
               <Link
                 href="/find-my-part/"
                 onClick={() => setMobileOpen(false)}

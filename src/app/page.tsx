@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { mediaAssets } from "@/data/media";
 import { partCategories } from "@/data/categories";
@@ -87,13 +87,22 @@ export default function HomePage() {
               Used spare parts, used and reconditioned mini excavators, servicing, repairs and rental.
             </p>
 
-            <div className="flex flex-wrap items-center gap-6 pt-1">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-5 pt-1">
               <Link
                 href="/find-my-part/"
                 className="inline-flex items-center justify-center rounded bg-[#E0B422] px-7 py-3.5 text-base font-bold text-[#111418] transition-colors hover:bg-[#C89D18]"
               >
                 Find My Part
               </Link>
+              <a
+                href={siteConfig.webstore.storeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded border border-white/40 bg-[#0B3B75] px-6 py-3.5 text-base font-bold text-white transition-colors hover:border-[#E0B422] hover:bg-[#072852]"
+              >
+                <span>Visit Online Store</span>
+                <ArrowUpRight className="h-4 w-4 text-[#E0B422]" aria-hidden="true" />
+              </a>
               <Link
                 href="/used-mini-excavators/"
                 className="inline-flex items-center gap-2 text-base font-semibold text-white underline decoration-white/50 underline-offset-8 transition-colors hover:decoration-[#E0B422]"
