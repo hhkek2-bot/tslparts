@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import {
@@ -9,21 +7,12 @@ import {
   type PartRecord,
 } from "@/data/parts";
 import { getCategoryBySlug } from "@/data/categories";
-import { buildPartsWhatsAppUrl } from "@/lib/contact";
 import { MediaFrame } from "./MediaFrame";
-import { useQuoteTray } from "./QuoteTrayProvider";
 
 export function PartCard({ part }: { part: PartRecord }) {
-  const { addItem } = useQuoteTray();
   const category = getCategoryBySlug(part.categorySlug);
   const firstImage = part.images[0];
   const partUrl = `/parts/${part.slug}/`;
-  const whatsappUrl = buildPartsWhatsAppUrl({
-    itemName: part.name,
-    stockId: part.stockId,
-    partNumber: part.partNumber || undefined,
-    pageUrl: partUrl,
-  });
 
   return (
     <article className="group flex flex-col">
@@ -68,31 +57,12 @@ export function PartCard({ part }: { part: PartRecord }) {
                 ? `RM ${part.priceMYR.toLocaleString("en-MY")}`
                 : "Request a quotation"}
             </span>
-            <div className="flex items-center gap-4 text-xs font-semibold">
-              <button
-                type="button"
-                onClick={() =>
-                  addItem({
-                    id: part.stockId,
-                    name: part.name,
-                    stockId: part.stockId,
-                    partNumber: part.partNumber,
-                    url: partUrl,
-                  })
-                }
-                className="text-[#525D6B] hover:text-[#111418]"
-              >
-                + Add
-              </button>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#0B3B75] underline decoration-[#E0B422] decoration-2 underline-offset-4 hover:text-[#111418]"
-              >
-                Enquire →
-              </a>
-            </div>
+            <Link
+              href={partUrl}
+              className="text-xs font-semibold text-[#0B3B75] hover:underline"
+            >
+              View Details →
+            </Link>
           </div>
         </div>
       </div>

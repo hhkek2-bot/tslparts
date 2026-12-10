@@ -136,25 +136,16 @@ export function LiveChatWidget() {
           onClick={handleOpen}
           aria-label={`Open ${siteConfig.webstore.aiAgentName}`}
           aria-expanded={false}
-          className="group flex items-center gap-2.5 rounded-full border-2 border-[#E0B422] bg-white p-1.5 shadow-[0_14px_38px_rgba(15,23,42,0.24)] transition-transform hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B3B75] sm:pr-4"
+          title={siteConfig.webstore.aiAgentName}
+          className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#E0B422] bg-white shadow-[0_10px_28px_rgba(15,23,42,0.22)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B3B75]"
         >
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F1F4F8]">
-            <Image
-              src={siteConfig.logoPath}
-              alt=""
-              width={40}
-              height={40}
-              className="h-9 w-9 object-contain"
-            />
-          </span>
-          <span className="hidden text-left sm:block">
-            <span className="block text-[11px] font-bold uppercase tracking-wider text-[#0B3B75]">
-              Live Chat
-            </span>
-            <span className="block text-xs font-semibold text-[#111418]">
-              Parts &amp; Machine AI
-            </span>
-          </span>
+          <Image
+            src={siteConfig.logoPath}
+            alt=""
+            width={36}
+            height={36}
+            className="h-8 w-8 object-contain"
+          />
         </button>
       )}
 

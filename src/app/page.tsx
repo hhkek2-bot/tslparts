@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { mediaAssets } from "@/data/media";
 import { partCategories } from "@/data/categories";
@@ -28,29 +28,6 @@ export default function HomePage() {
   const featuredGuides = blogArticles.slice(0, 3);
   const faqJsonLd = buildFaqJsonLd(homeFaqs);
 
-  const entryPoints = [
-    {
-      title: "Spare Parts",
-      description: "Used & replacement parts",
-      href: "/spare-parts/",
-    },
-    {
-      title: "Mini Excavators",
-      description: "Used & recon machines for sale",
-      href: "/used-mini-excavators/",
-    },
-    {
-      title: "Repairs",
-      description: "Batu Caves workshop & checks",
-      href: "/mini-excavator-repair/",
-    },
-    {
-      title: "Rental",
-      description: "Check unit & date availability",
-      href: "/mini-excavator-rental/",
-    },
-  ];
-
   return (
     <>
       <script
@@ -59,7 +36,7 @@ export default function HomePage() {
       />
 
       {/* Hero Banner */}
-      <section className="relative min-h-[520px] overflow-hidden bg-[#111418] text-white lg:min-h-[580px]">
+      <section className="relative min-h-[500px] overflow-hidden bg-[#111418] text-white lg:min-h-[560px]">
         {mediaAssets.heroExcavator.src && (
           <Image
             src={mediaAssets.heroExcavator.src}
@@ -75,7 +52,7 @@ export default function HomePage() {
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto flex min-h-[520px] max-w-[1280px] items-center px-4 py-16 sm:px-6 lg:min-h-[580px]">
+        <div className="relative mx-auto flex min-h-[500px] max-w-[1280px] items-center px-4 py-16 sm:px-6 lg:min-h-[560px]">
           <div className="max-w-2xl space-y-6">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#E0B422] sm:text-sm">
               Batu Caves, Selangor · {siteConfig.shortName}
@@ -89,29 +66,20 @@ export default function HomePage() {
               Spare parts, used and reconditioned mini excavators, workshop repairs, and rental.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1 sm:gap-5">
+            <div className="flex flex-wrap items-center gap-6 pt-1">
               <a
                 href={siteConfig.contacts.parts.whatsappBaseUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded bg-[#E0B422] px-7 py-3.5 text-base font-bold text-[#111418] transition-colors hover:bg-[#C89D18]"
               >
-                WhatsApp Parts (Ah Ming)
-              </a>
-              <a
-                href={siteConfig.webstore.storeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded border border-white/40 bg-[#0B3B75] px-6 py-3.5 text-base font-bold text-white transition-colors hover:border-[#E0B422] hover:bg-[#072852]"
-              >
-                <span>Visit Online Store</span>
-                <ArrowUpRight className="h-4 w-4 text-[#E0B422]" aria-hidden="true" />
+                WhatsApp Ah Ming
               </a>
               <Link
                 href="/used-mini-excavators/"
                 className="inline-flex items-center gap-2 text-base font-semibold text-white underline decoration-white/50 underline-offset-8 transition-colors hover:decoration-[#E0B422]"
               >
-                <span>View Mini Excavators</span>
+                <span>Browse Mini Excavators</span>
                 <ArrowRight className="h-4 w-4 text-[#E0B422]" aria-hidden="true" />
               </Link>
             </div>
@@ -123,32 +91,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Search & 4 Core Links */}
-      <section className="bg-white py-10">
-        <div className="mx-auto max-w-[1280px] space-y-10 px-4 sm:px-6">
+      {/* Search */}
+      <section className="bg-white py-8">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
           <div className="mx-auto max-w-3xl">
             <PartsSearchBar />
-          </div>
-
-          <div className="grid gap-8 border-t border-[#E2E6EC] pt-8 sm:grid-cols-2 lg:grid-cols-4">
-            {entryPoints.map((entry) => (
-              <Link
-                key={entry.href}
-                href={entry.href}
-                className="group flex items-baseline justify-between gap-3"
-              >
-                <div>
-                  <h2 className="font-display text-xl font-bold uppercase text-[#111418] group-hover:text-[#0B3B75]">
-                    {entry.title}
-                  </h2>
-                  <p className="mt-1 text-sm text-[#374151]">{entry.description}</p>
-                </div>
-                <ArrowRight
-                  className="h-4 w-4 shrink-0 text-[#94A3B8] transition-transform group-hover:translate-x-1 group-hover:text-[#0B3B75]"
-                  aria-hidden="true"
-                />
-              </Link>
-            ))}
           </div>
         </div>
       </section>
@@ -202,23 +149,6 @@ export default function HomePage() {
                 </Link>
               );
             })}
-          </div>
-
-          <div className="mt-12 flex flex-col justify-between gap-4 border-t border-[#E2E6EC] pt-8 sm:flex-row sm:items-center">
-            <div>
-              <p className="text-lg font-bold text-[#111418]">
-                Not sure of the part number? Send us a photo
-              </p>
-              <p className="text-sm text-[#374151]">
-                Snap the part and machine nameplate on your phone and WhatsApp Ah Ming.
-              </p>
-            </div>
-            <Link
-              href="/find-my-part/"
-              className="text-base font-semibold text-[#0B3B75] underline decoration-[#E0B422] decoration-2 underline-offset-4 hover:text-[#111418]"
-            >
-              See What Photos to Send →
-            </Link>
           </div>
         </div>
       </section>
@@ -356,16 +286,6 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-
-          <div className="flex flex-col justify-between gap-4 border-t border-[#E2E6EC] pt-8 text-sm text-[#374151] sm:flex-row sm:items-center">
-            <p>
-              <strong className="text-[#111418]">Malaysia-Wide Parts Delivery:</strong>{" "}
-              {siteConfig.coverageStatements.partsEnquiryHeadline}
-            </p>
-            <Link href="/delivery/" className="shrink-0 font-semibold text-[#0B3B75] hover:underline">
-              Delivery &amp; Yard Info →
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -399,9 +319,9 @@ export default function HomePage() {
                     href={siteConfig.contacts.parts.whatsappBaseUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#0B3B75] underline decoration-[#E0B422] decoration-2 underline-offset-4"
+                    className="text-[#0B3B75] hover:underline"
                   >
-                    WhatsApp Ah Ming →
+                    WhatsApp →
                   </a>
                   <a href={siteConfig.contacts.parts.phoneHref} className="text-[#374151] hover:text-[#111418]">
                     Call
@@ -421,9 +341,9 @@ export default function HomePage() {
                     href={siteConfig.contacts.machines.whatsappBaseUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#0B3B75] underline decoration-[#E0B422] decoration-2 underline-offset-4"
+                    className="text-[#0B3B75] hover:underline"
                   >
-                    WhatsApp Miss Tan →
+                    WhatsApp →
                   </a>
                   <a href={siteConfig.contacts.machines.phoneHref} className="text-[#374151] hover:text-[#111418]">
                     Call

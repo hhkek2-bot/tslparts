@@ -5,18 +5,11 @@ import {
   formatMachineConditionLabel,
   type MachineRecord,
 } from "@/data/machines";
-import { buildMachineWhatsAppUrl } from "@/lib/contact";
 import { MediaFrame } from "./MediaFrame";
 
 export function MachineCard({ machine }: { machine: MachineRecord }) {
   const firstImage = machine.images[0];
   const machineUrl = `/machines/${machine.slug}/`;
-  const whatsappUrl = buildMachineWhatsAppUrl({
-    actionType: "ask",
-    machineName: machine.title,
-    stockId: machine.stockId,
-    pageUrl: machineUrl,
-  });
 
   return (
     <article className="group flex flex-col">
@@ -61,19 +54,12 @@ export function MachineCard({ machine }: { machine: MachineRecord }) {
                 ? `MYR ${machine.priceMYR.toLocaleString("en-MY")}`
                 : "Request a quotation"}
             </span>
-            <div className="flex items-center gap-4 text-xs font-semibold">
-              <Link href={machineUrl} className="text-[#525D6B] hover:text-[#111418]">
-                Specs
-              </Link>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#0B3B75] underline decoration-[#E0B422] decoration-2 underline-offset-4 hover:text-[#111418]"
-              >
-                Ask Miss Tan →
-              </a>
-            </div>
+            <Link
+              href={machineUrl}
+              className="text-xs font-semibold text-[#0B3B75] hover:underline"
+            >
+              View Unit →
+            </Link>
           </div>
         </div>
       </div>

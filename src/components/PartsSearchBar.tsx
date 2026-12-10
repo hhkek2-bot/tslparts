@@ -46,9 +46,9 @@ export function PartsSearchBar({
       />
       <button
         type="submit"
-        className="shrink-0 rounded bg-[#111418] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0B3B75]"
+        className="shrink-0 text-sm font-bold text-[#0B3B75] transition-colors hover:text-[#111418]"
       >
-        {buttonLabel}
+        {buttonLabel} →
       </button>
     </form>
   );
