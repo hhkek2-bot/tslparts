@@ -10,15 +10,14 @@ import { getPublicMachines } from "@/data/machines";
 import { blogArticles } from "@/data/blogs";
 import { homeFaqs } from "@/data/faqs";
 import { buildFaqJsonLd, buildPageMetadata } from "@/lib/seo";
-import { PartsSearchBar } from "@/components/PartsSearchBar";
 import { PartCard } from "@/components/PartCard";
 import { MachineCard } from "@/components/MachineCard";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
 export const metadata = buildPageMetadata({
-  title: "TSL Parts & Machinery | Mini Excavator Specialists in Malaysia",
+  title: "TSL Parts & Machinery | Used Mini Excavator Parts & Machinery in Malaysia",
   description:
-    "Spare parts, used and reconditioned mini excavators, workshop repairs and rental from Batu Caves, Selangor. Parts enquiries welcome across Malaysia, including Sabah and Sarawak.",
+    "Used and affordable mini excavator spare parts, used and reconditioned mini excavators, workshop repairs and rental from our Batu Caves yard. Walk in or WhatsApp Ah Ming across Malaysia including Sabah and Sarawak.",
   path: "/",
 });
 
@@ -63,7 +62,7 @@ export default function HomePage() {
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-[#F1F5F9] sm:text-lg">
-              Spare parts, used and reconditioned mini excavators, workshop repairs, and rental.
+              Used and affordable mini excavator spare parts, used &amp; reconditioned mini excavators, workshop repairs, and rental.
             </p>
 
             <div className="flex flex-wrap items-center gap-6 pt-1">
@@ -85,36 +84,30 @@ export default function HomePage() {
             </div>
 
             <p className="pt-1 text-sm text-[#E2E8F0]">
-              {siteConfig.coverageStatements.partsEnquiryHeadline}
+              Walk in to match parts at our Batu Caves yard or WhatsApp us—enquiries welcome across Malaysia, including Sabah and Sarawak.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Search */}
-      <section className="bg-white py-8">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
-          <div className="mx-auto max-w-3xl">
-            <PartsSearchBar />
-          </div>
-        </div>
-      </section>
-
       {/* Spare Parts by Category */}
-      <section className="border-t border-[#E2E6EC] bg-white py-14 sm:py-16">
+      <section className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <div>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
               <p className="text-sm font-semibold uppercase tracking-wider text-[#0B3B75] tabular-nums">
-                Spare Parts · Ah Ming ({siteConfig.contacts.parts.phoneDisplay})
+                Used &amp; Replacement Parts · Ah Ming ({siteConfig.contacts.parts.phoneDisplay})
               </p>
               <h2 className="mt-1 font-display text-3xl font-bold uppercase tracking-tight text-[#111418] sm:text-4xl">
-                Excavator Spare Parts
+                Excavator Spare Parts in Yard Stock
               </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#374151] sm:text-base">
+                Looking for older or more affordable used original parts? Like most traditional yards, not every individual used part is listed online—visit our Batu Caves yard to match your sample in person, or WhatsApp Ah Ming with a photo so we can check our shelves for you.
+              </p>
             </div>
             <Link
               href="/spare-parts/"
-              className="text-sm font-semibold text-[#0B3B75] hover:underline"
+              className="shrink-0 text-sm font-semibold text-[#0B3B75] hover:underline"
             >
               All Spare Parts →
             </Link>
