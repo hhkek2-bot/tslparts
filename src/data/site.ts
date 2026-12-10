@@ -127,7 +127,6 @@ export const siteConfig = {
     { label: "Repairs", href: "/mini-excavator-repair/" },
     { label: "Rental", href: "/mini-excavator-rental/" },
     { label: "Guides & Blog", href: "/blog/" },
-    { label: "Contact", href: "/contact/" },
   ],
   footerLinks: {
     catalog: [
