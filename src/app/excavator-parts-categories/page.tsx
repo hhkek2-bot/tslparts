@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Camera, CheckCircle2, MessageSquare } from "lucide-react";
+import { ArrowRight, CheckCircle2, MessageSquare } from "lucide-react";
 import { partCategories } from "@/data/categories";
 import { mediaAssets, yardGallery } from "@/data/media";
 import { SITE_URL, siteConfig } from "@/data/site";
@@ -15,9 +15,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
 export const metadata = buildPageMetadata({
-  title: "Excavator Spare Part Categories & Equipment Segregation | TSL Malaysia",
+  title: "Used Mini Excavator Parts by System & Equipment",
   description:
-    "Browse excavator spare parts segregated by machine system—hydraulic pumps, final drives, engines, undercarriage tracks, cylinders, buckets, booms and electrical controls—plus mini excavator vs other equipment support.",
+    "Browse 8 used mini excavator spare part systems—pumps, final drives, engines, tracks, cylinders, buckets & booms—kept separate from dozers and tractors.",
   path: "/excavator-parts-categories/",
 });
 
@@ -96,13 +96,15 @@ export default function ExcavatorPartsCategoriesPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
-            <Link
-              href="/find-my-part/"
-              className="inline-flex items-center gap-2 rounded bg-[#E0B422] px-4 py-3 text-xs font-bold uppercase tracking-wide text-[#111418] hover:bg-[#C89D18]"
+            <a
+              href={siteConfig.contacts.parts.whatsappBaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded bg-[#E0B422] px-5 py-3 text-xs font-bold uppercase tracking-wide text-[#111418] hover:bg-[#C89D18]"
             >
-              <Camera className="h-4 w-4" aria-hidden="true" />
-              <span>Send Photo to Identify Part</span>
-            </Link>
+              <MessageSquare className="h-4 w-4" aria-hidden="true" />
+              <span>WhatsApp Ah Ming</span>
+            </a>
           </div>
         </div>
       </div>

@@ -22,7 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/mini-excavator-repair/",
     "/mini-excavator-rental/",
     "/blog/",
-    "/find-my-part/",
     "/delivery/",
     "/warranty-returns/",
     "/about/",

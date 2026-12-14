@@ -9,9 +9,9 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Practical Guides & Blog | Mini Excavator Parts & Buying Tips",
+  title: "Practical Guides & Blog | Mini Excavator Parts Malaysia",
   description:
-    "Straightforward guides from TSL Parts & Machinery on measuring rubber tracks, identifying spare parts from photos, inspecting used mini excavators, and parts delivery across Malaysia.",
+    "Practical guides on measuring rubber tracks, matching used mini excavator parts on WhatsApp, yard inspection tips, and parts delivery across Malaysia.",
   path: "/blog/",
 });
 

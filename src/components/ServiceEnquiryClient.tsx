@@ -179,16 +179,25 @@ export function ServiceEnquiryClient({ mode }: ServiceEnquiryClientProps) {
             className="inline-flex flex-1 items-center justify-center gap-2 rounded bg-[#E0B422] px-5 py-3 text-sm font-bold text-[#111418] hover:bg-[#C89D18]"
           >
             <MessageSquare className="h-4 w-4" aria-hidden="true" />
-            <span>Continue in WhatsApp (Ah Ming)</span>
+            <span>WhatsApp Ah Ming</span>
           </a>
         ) : (
-          <a
-            href={actionHref}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded bg-[#E0B422] px-5 py-3 text-sm font-bold text-[#111418] hover:bg-[#C89D18]"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            <span>Open Email Client ({siteConfig.contacts.office.email})</span>
-          </a>
+          <>
+            <a
+              href={siteConfig.contacts.office.phoneHref}
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded bg-[#E0B422] px-5 py-3 text-sm font-bold text-[#111418] hover:bg-[#C89D18] tabular-nums"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              <span>Call TSL Office: {siteConfig.contacts.office.phoneDisplay}</span>
+            </a>
+            <a
+              href={actionHref}
+              className="inline-flex items-center justify-center gap-2 rounded border border-[#0B3B75] bg-white px-5 py-3 text-sm font-semibold text-[#0B3B75] hover:bg-[#F1F4F8]"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>Email Office</span>
+            </a>
+          </>
         )}
         <CopyMessageButton text={body} label="Copy Enquiry Text" />
       </div>
@@ -199,23 +208,33 @@ export function ServiceEnquiryClient({ mode }: ServiceEnquiryClientProps) {
             href={buildPartsWhatsAppUrl({ pageUrl: "/delivery/" })}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-[#111418] hover:underline"
+            className="font-semibold text-[#111418] hover:underline tabular-nums"
           >
             Parts desk: {siteConfig.contacts.parts.contactName} ({siteConfig.contacts.parts.phoneDisplay})
           </a>
         ) : (
           <a
-            href={siteConfig.contacts.office.phoneHref}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#111418] hover:underline"
+            href={
+              mode === "rental"
+                ? siteConfig.contacts.machines.whatsappBaseUrl
+                : siteConfig.contacts.parts.whatsappBaseUrl
+            }
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#0B3B75] hover:underline"
           >
-            <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Call Office directly: {siteConfig.contacts.office.phoneDisplay}</span>
+            <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>
+              {mode === "rental"
+                ? `Prefer WhatsApp? Message Miss Tan (${siteConfig.contacts.machines.phoneDisplay})`
+                : `Need repair spare parts? WhatsApp Ah Ming (${siteConfig.contacts.parts.phoneDisplay})`}
+            </span>
           </a>
         )}
         <span>
           {mode === "delivery"
-            ? "Opening WhatsApp does not send until you confirm in chat."
-            : "Opening your email app does not submit until you send the email."}
+            ? "Opens WhatsApp directly with Ah Ming."
+            : `Email: ${siteConfig.contacts.office.email}`}
         </span>
       </div>
     </div>

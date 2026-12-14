@@ -30,7 +30,6 @@ export default function robots(): MetadataRoute.Robots {
           "*",
         ],
         allow: "/",
-        disallow: ["/privacy/", "/terms/", "/design-samples/"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

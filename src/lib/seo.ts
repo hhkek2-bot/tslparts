@@ -6,6 +6,8 @@ export interface PageMetaInput {
   description: string;
   path: string;
   noIndex?: boolean;
+  absoluteTitle?: boolean;
+  imagePath?: string;
 }
 
 export function buildPageMetadata({
@@ -13,13 +15,18 @@ export function buildPageMetadata({
   description,
   path,
   noIndex = false,
+  absoluteTitle = false,
+  imagePath = "/images/tsl/hero-komatsu-mini.webp",
 }: PageMetaInput): Metadata {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const canonicalUrl = `${SITE_URL}${normalizedPath}`;
   const shouldNoIndex = IS_PREVIEW_NOINDEX || noIndex;
+  const ogImageUrl = imagePath.startsWith("http")
+    ? imagePath
+    : `${SITE_URL}${imagePath.startsWith("/") ? imagePath : `/${imagePath}`}`;
 
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
       canonical: canonicalUrl,
@@ -41,6 +48,20 @@ export function buildPageMetadata({
       siteName: siteConfig.shortName,
       locale: "en_MY",
       type: "website",
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1600,
+          height: 1000,
+          alt: `${siteConfig.shortName} — Mini Excavator Spare Parts & Machinery Malaysia`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImageUrl],
     },
   };
 }
@@ -54,10 +75,13 @@ export function buildLocalBusinessJsonLd() {
     alternateName: siteConfig.shortName,
     url: SITE_URL,
     logo: `${SITE_URL}${siteConfig.logoFullPath}`,
+    image: `${SITE_URL}/images/tsl/hero-komatsu-mini.webp`,
+    priceRange: "$$",
     description:
-      "Mini excavator specialists in Batu Caves, Selangor supplying used and replacement spare parts, used and reconditioned mini excavators, servicing, repairs and rental.",
+      "Batu Caves, Selangor machinery yard supplying used original mini excavator spare parts alongside new replacement parts, used and reconditioned mini excavators, workshop repairs, and rental across Malaysia.",
     telephone: siteConfig.contacts.office.phoneDisplay,
     email: siteConfig.contacts.office.email,
+    sameAs: [siteConfig.webstore.storeUrl],
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.address.line1,
@@ -66,31 +90,42 @@ export function buildLocalBusinessJsonLd() {
       postalCode: "68100",
       addressCountry: "MY",
     },
-    areaServed: {
-      "@type": "Country",
-      name: "Malaysia",
-    },
+    areaServed: [
+      { "@type": "State", name: "Selangor" },
+      { "@type": "City", name: "Kuala Lumpur" },
+      { "@type": "Country", name: "Malaysia" },
+      { "@type": "State", name: "Sabah" },
+      { "@type": "State", name: "Sarawak" },
+    ],
+    knowsAbout: [
+      "Used Mini Excavator Spare Parts",
+      "Mini Excavator Hydraulic Pumps",
+      "Used Final Drives and Travel Motors",
+      "Mini Excavator Diesel Engines",
+      "Mini Excavator Rubber Tracks and Undercarriage",
+      "Used and Reconditioned Mini Excavators",
+    ],
     contactPoint: [
       {
         "@type": "ContactPoint",
-        contactType: "Parts Enquiries",
+        contactType: "Spare Parts Enquiries",
         name: siteConfig.contacts.parts.contactName,
         telephone: siteConfig.contacts.parts.phoneDisplay,
-        availableLanguage: ["English"],
+        availableLanguage: ["English", "Malay", "Chinese"],
       },
       {
         "@type": "ContactPoint",
-        contactType: "Machine Sales",
+        contactType: "Mini Excavator Sales",
         name: siteConfig.contacts.machines.contactName,
         telephone: siteConfig.contacts.machines.phoneDisplay,
-        availableLanguage: ["English"],
+        availableLanguage: ["English", "Malay", "Chinese"],
       },
       {
         "@type": "ContactPoint",
         contactType: "Servicing, Repairs & Rental",
         telephone: siteConfig.contacts.office.phoneDisplay,
         email: siteConfig.contacts.office.email,
-        availableLanguage: ["English"],
+        availableLanguage: ["English", "Malay", "Chinese"],
       },
     ],
   };

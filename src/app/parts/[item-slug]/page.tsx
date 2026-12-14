@@ -40,11 +40,20 @@ export async function generateMetadata({
     });
   }
 
+  const rawDesc = `${part.name} (${part.stockId}) from TSL Batu Caves, Selangor. Used & replacement mini excavator parts—WhatsApp Ah Ming (+60 16-337 1616) across Malaysia.`;
+  const shortDesc = `${part.name} in Batu Caves, Selangor. WhatsApp Ah Ming (+60 16-337 1616) for stock & delivery.`;
+  const metaDesc =
+    rawDesc.length <= 158
+      ? rawDesc
+      : shortDesc.length <= 158
+        ? shortDesc
+        : `${part.name} — WhatsApp Ah Ming (+60 16-337 1616).`.slice(0, 158);
   return buildPageMetadata({
-    title: `${part.name}${part.partNumber ? ` (${part.partNumber})` : ""} | Spare Part`,
-    description: `${formatConditionLabel(part.condition)} ${part.name} (${part.stockId}). ${part.compatibilityCheckNote}`,
+    title: `${part.name}${part.partNumber ? ` (${part.partNumber})` : ""}`,
+    description: metaDesc,
     path: `/parts/${part.slug}/`,
     noIndex: part.isSample,
+    imagePath: part.images[0]?.src,
   });
 }
 
@@ -76,6 +85,7 @@ export default async function PartDetailPage({
         name: part.name,
         sku: part.stockId,
         mpn: part.partNumber || undefined,
+        image: part.images.map((img) => `${SITE_URL}${img.src}`),
         brand: part.brand ? { "@type": "Brand", name: part.brand } : undefined,
         description: part.identificationDetails,
         url: `${SITE_URL}/parts/${part.slug}/`,

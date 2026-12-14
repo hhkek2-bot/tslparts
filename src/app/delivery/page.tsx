@@ -7,9 +7,9 @@ import { ServiceEnquiryClient } from "@/components/ServiceEnquiryClient";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
 export const metadata = buildPageMetadata({
-  title: "Delivery & Coverage | Parts Enquiries Across Malaysia, Sabah & Sarawak",
+  title: "Parts Delivery Across Malaysia, Sabah & Sarawak",
   description:
-    "How TSL Parts & Machinery handles spare parts delivery enquiries across Peninsular Malaysia, Sabah and Sarawak separately from machine transport, repairs and rental.",
+    "Spare parts enquiries welcome across Peninsular Malaysia, Sabah and Sarawak. Machine transport, workshop repairs and rental quoted separately from Batu Caves.",
   path: "/delivery/",
 });
 

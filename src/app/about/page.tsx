@@ -9,9 +9,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MediaFrame } from "@/components/MediaFrame";
 
 export const metadata = buildPageMetadata({
-  title: "About TSL Parts & Machinery | Batu Caves, Selangor",
+  title: "About Us | Batu Caves Used Parts Yard",
   description:
-    "About TSL Parts & Machinery (M) Sdn Bhd in Batu Caves, Selangor: mini excavator spare parts, used and reconditioned mini excavators, servicing, repairs and rental.",
+    "About TSL Parts & Machinery in Batu Caves, Selangor: used original mini excavator spare parts, replacement parts, mini excavators, repairs and rental.",
   path: "/about/",
 });
 

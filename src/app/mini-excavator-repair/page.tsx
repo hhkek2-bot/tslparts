@@ -1,6 +1,5 @@
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { CheckCircle2, Wrench } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { mediaAssets, yardGallery } from "@/data/media";
@@ -10,9 +9,9 @@ import { MediaFrame } from "@/components/MediaFrame";
 import { ServiceEnquiryClient } from "@/components/ServiceEnquiryClient";
 
 export const metadata = buildPageMetadata({
-  title: "Mini Excavator Servicing & Repairs | Batu Caves, Selangor",
+  title: "Mini Excavator Servicing & Repairs | Batu Caves",
   description:
-    "Mini excavator servicing, repairs, and workshop diagnostics in Batu Caves, Selangor, plus support for other excavators, dumpers, tractors and forklifts.",
+    "Mini excavator hydraulic repairs, undercarriage work and diesel servicing in Batu Caves, Selangor—plus support for dumpers, tractors and forklifts.",
   path: "/mini-excavator-repair/",
 });
 
@@ -102,10 +101,15 @@ export default function MiniExcavatorRepairPage() {
             </li>
           </ol>
           <p className="pt-2 text-xs text-[#626A70]">
-            Looking only for spare parts to fit yourself?{" "}
-            <Link href="/find-my-part/" className="font-semibold text-[#111418] underline">
-              Go to Find My Part →
-            </Link>
+            Looking only for used or replacement spare parts?{" "}
+            <a
+              href={siteConfig.contacts.parts.whatsappBaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#0B3B75] underline"
+            >
+              WhatsApp Ah Ming ({siteConfig.contacts.parts.phoneDisplay}) →
+            </a>
           </p>
         </div>
       </section>

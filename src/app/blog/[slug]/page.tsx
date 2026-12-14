@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, MessageSquare, Phone } from "lucide-react";
 import { blogArticles, getBlogBySlug } from "@/data/blogs";
-import { siteConfig, type ContactChannel } from "@/data/site";
+import { SITE_URL, siteConfig, type ContactChannel } from "@/data/site";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
@@ -25,6 +25,7 @@ export async function generateMetadata({
     title: article.title,
     description: article.summary,
     path: `/blog/${article.slug}/`,
+    imagePath: article.coverImage,
   });
 }
 
@@ -43,6 +44,30 @@ export default async function BlogDetailPage({
     { name: article.title, path: `/blog/${article.slug}/` },
   ]);
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.summary,
+    image: `${SITE_URL}${article.coverImage}`,
+    datePublished: article.publishedAt,
+    dateModified: article.publishedAt,
+    author: {
+      "@type": "Organization",
+      name: siteConfig.legalName,
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.legalName,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}${siteConfig.logoFullPath}`,
+      },
+    },
+    mainEntityOfPage: `${SITE_URL}/blog/${article.slug}/`,
+  };
+
   const contact: ContactChannel =
     article.ctaType === "machines"
       ? siteConfig.contacts.machines
@@ -57,6 +82,10 @@ export default async function BlogDetailPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
 
       <div className="space-y-4">

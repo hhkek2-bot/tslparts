@@ -27,11 +27,11 @@ export const siteConfig = {
   wordmark: "TSL",
   logoPath: "/images/tsl/tsl-logo-sm.webp",
   logoFullPath: "/images/tsl/tsl-logo.png",
-  tagline: "Mini Excavator Specialists in Malaysia",
+  tagline: "Used Mini Excavator Spare Parts & Machinery Malaysia",
   locationShort: "Batu Caves, Selangor",
   country: "Malaysia",
   aboutSummary:
-    "TSL Parts & Machinery supplies mini excavators, mini dumpers, and machinery spare parts—serving contractors, equipment rental companies, workshops, traders, and industrial operators across Malaysia.",
+    "TSL Parts & Machinery is a Batu Caves, Selangor machinery yard specialising in used original mini excavator spare parts alongside new replacement parts, used and reconditioned mini excavators, workshop repairs, and rental across Malaysia.",
   social: {
     facebookLabel: "@Tsl Parts & Machinery Sdn Bnd",
   },
@@ -132,7 +132,6 @@ export const siteConfig = {
     catalog: [
       { label: "All Spare Parts", href: "/spare-parts/" },
       { label: "Excavator Parts Categories", href: "/excavator-parts-categories/" },
-      { label: "Send Part Photo (WhatsApp)", href: "/find-my-part/" },
       { label: "Mini Excavators for Sale", href: "/used-mini-excavators/" },
       { label: "Servicing & Repairs", href: "/mini-excavator-repair/" },
       { label: "Mini Excavator Rental", href: "/mini-excavator-rental/" },
@@ -143,10 +142,6 @@ export const siteConfig = {
       { label: "Warranty & Returns", href: "/warranty-returns/" },
       { label: "About TSL", href: "/about/" },
       { label: "Contact & Location", href: "/contact/" },
-    ],
-    legal: [
-      { label: "Privacy Policy (Draft)", href: "/privacy/" },
-      { label: "Terms of Enquiry (Draft)", href: "/terms/" },
     ],
   },
   languages: {

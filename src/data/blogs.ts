@@ -68,12 +68,12 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "how-to-send-excavator-part-photos-whatsapp",
-    title: "Don't Know the Part Number? 3 Photos That Help Us Match Your Part Fast",
+    title: "How to Match Used Mini Excavator Spare Parts Quickly on WhatsApp",
     category: "Spare Parts",
     publishedAt: "2026-12-08",
     readTime: "2 min read",
     summary:
-      "When a part number is worn off or missing, sending three simple WhatsApp photos lets our parts counter check bolt patterns, splines, and sizes before quoting.",
+      "Missing or worn part numbers? Here is what to WhatsApp Ah Ming so our Batu Caves yard can check used original stock, bolt patterns, and fitment fast.",
     coverImage: "/images/tsl/part-hydraulic-valves-rack.webp",
     coverAlt: "Mini excavator hydraulic pumps and valve shelves at TSL Batu Caves",
     sections: [

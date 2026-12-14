@@ -15,10 +15,11 @@ import { MachineCard } from "@/components/MachineCard";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
 export const metadata = buildPageMetadata({
-  title: "TSL Parts & Machinery | Used Mini Excavator Parts & Machinery in Malaysia",
+  title: "TSL Parts & Machinery | Used Mini Excavator Spare Parts Malaysia",
   description:
-    "Used and affordable mini excavator spare parts, used and reconditioned mini excavators, workshop repairs and rental from our Batu Caves yard. Walk in or WhatsApp Ah Ming across Malaysia including Sabah and Sarawak.",
+    "Malaysia's Batu Caves yard for used mini excavator spare parts & new replacements. Komatsu, Kubota, Yanmar & Hitachi parts—WhatsApp Ah Ming (+60 16-337 1616).",
   path: "/",
+  absoluteTitle: true,
 });
 
 export default function HomePage() {
@@ -62,7 +63,7 @@ export default function HomePage() {
             </h1>
 
             <p className="max-w-lg text-base leading-relaxed text-[#F1F5F9] sm:text-lg">
-              Used spare parts, mini excavators, repairs &amp; rental.
+              Used original spare parts, replacement parts, mini excavators, repairs &amp; rental.
             </p>
 
             <div className="flex flex-wrap items-center gap-6 pt-1">
@@ -72,7 +73,7 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded bg-[#E0B422] px-7 py-3.5 text-base font-bold text-[#111418] transition-colors hover:bg-[#C89D18]"
               >
-                WhatsApp Ah Ming
+                WhatsApp Ah Ming for Parts
               </a>
               <Link
                 href="/used-mini-excavators/"
@@ -92,10 +93,10 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl font-bold uppercase tracking-tight text-[#111418] sm:text-4xl">
-                Excavator Spare Parts in Yard Stock
+                Used Mini Excavator Spare Parts
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#374151] sm:text-base">
-                Used and affordable original parts kept at our Batu Caves yard—walk in to match your sample or WhatsApp Ah Ming with a photo.
+                Affordable used original components and new replacement parts kept at our Batu Caves yard for Komatsu, Kubota, Yanmar, Hitachi, and IHI. Walk in to match your sample or WhatsApp Ah Ming directly.
               </p>
             </div>
             <Link

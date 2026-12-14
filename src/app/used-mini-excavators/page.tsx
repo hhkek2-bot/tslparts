@@ -12,9 +12,9 @@ import { MachineCard } from "@/components/MachineCard";
 import { MediaFrame } from "@/components/MediaFrame";
 
 export const metadata = buildPageMetadata({
-  title: "Used & Reconditioned Mini Excavators for Sale | Batu Caves, Malaysia",
+  title: "Used & Reconditioned Mini Excavators Malaysia",
   description:
-    "Explore used and reconditioned mini excavators for sale from TSL Parts & Machinery in Batu Caves, Selangor. Contact Miss Tan for current units, yard inspection, and delivery quotes.",
+    "Used and reconditioned mini excavators for sale in Batu Caves, Selangor. WhatsApp Miss Tan (+60 16-216 1988) for current stock, yard inspection & delivery.",
   path: "/used-mini-excavators/",
 });
 

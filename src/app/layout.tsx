@@ -26,11 +26,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${siteConfig.shortName} | Mini Excavator Specialists in Malaysia`,
+    default: `${siteConfig.shortName} | Used Mini Excavator Spare Parts Malaysia`,
     template: `%s | ${siteConfig.shortName}`,
   },
   description:
-    "Used spare parts, used and reconditioned mini excavators, servicing, repairs and rental from Batu Caves, Selangor. Parts enquiries welcome from across Malaysia, including Sabah and Sarawak.",
+    "Used original & replacement mini excavator spare parts, used mini excavators, repairs and rental in Batu Caves, Selangor. WhatsApp Ah Ming across Malaysia.",
   robots: IS_PREVIEW_NOINDEX
     ? { index: false, follow: false }
     : { index: true, follow: true },

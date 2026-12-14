@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Link from "next/link";
-import { Camera, MessageSquare, Phone, Plus } from "lucide-react";
+import { MessageSquare, Phone, Plus } from "lucide-react";
 import type { PartRecord } from "@/data/parts";
 import { siteConfig } from "@/data/site";
 import { buildPartsWhatsAppMessage, buildPartsWhatsAppUrl } from "@/lib/contact";
@@ -119,8 +118,8 @@ export function PartEnquiryBox({ part }: { part: PartRecord }) {
           <MessageSquare className="h-4 w-4" aria-hidden="true" />
           <span>
             {isUnavailable
-              ? "Ask Ah Ming About Alternatives (WhatsApp)"
-              : "Enquire About This Part (Continue in WhatsApp)"}
+              ? "WhatsApp Ah Ming for Similar Stock"
+              : "WhatsApp Ah Ming for Stock & Price"}
           </span>
         </a>
 
@@ -149,18 +148,11 @@ export function PartEnquiryBox({ part }: { part: PartRecord }) {
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#DEDCD5] pt-3 text-xs text-[#626A70]">
           <a
             href={siteConfig.contacts.parts.phoneHref}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#111418] hover:underline"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#111418] hover:underline tabular-nums"
           >
             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Call {siteConfig.contacts.parts.contactName}: {siteConfig.contacts.parts.phoneDisplay}</span>
           </a>
-          <Link
-            href="/find-my-part/"
-            className="inline-flex items-center gap-1.5 font-semibold text-[#111418] hover:underline"
-          >
-            <Camera className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Send Us Your Model or a Photo</span>
-          </Link>
         </div>
       </div>
 

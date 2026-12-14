@@ -1,8 +1,7 @@
 import React, { Suspense } from "react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Camera, CheckCircle2, MessageSquare } from "lucide-react";
+import { CheckCircle2, MessageSquare, Phone } from "lucide-react";
 import { getCategoryBySlug, partCategories } from "@/data/categories";
 import { mediaAssets } from "@/data/media";
 import { getPublicParts } from "@/data/parts";
@@ -37,9 +36,10 @@ export async function generateMetadata({
       noIndex: true,
     });
   }
+  const metaDesc = `${cat.summary} Used & replacement stock in Batu Caves, Selangor—WhatsApp Ah Ming across Malaysia.`;
   return buildPageMetadata({
-    title: `${cat.name} | Mini Excavator Spare Parts Malaysia`,
-    description: `${cat.summary} Enquiries welcome across Malaysia including Sabah and Sarawak.`,
+    title: `Used ${cat.name} | Mini Excavator Parts Malaysia`,
+    description: metaDesc.length > 158 ? `${cat.shortName}: used & replacement mini excavator parts in Batu Caves, Selangor. WhatsApp Ah Ming (+60 16-337 1616) across Malaysia.` : metaDesc,
     path: `/spare-parts/${cat.slug}/`,
   });
 }
@@ -107,15 +107,15 @@ export default async function SparePartsCategoryPage({
                 className="inline-flex items-center gap-2 rounded bg-[#E0B422] px-5 py-3 text-sm font-bold text-[#111418] hover:bg-[#C89D18]"
               >
                 <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                <span>Ask {siteConfig.contacts.parts.contactName} on WhatsApp</span>
+                <span>WhatsApp {siteConfig.contacts.parts.contactName} for Stock</span>
               </a>
-              <Link
-                href="/find-my-part/"
-                className="inline-flex items-center gap-2 rounded border border-[#DEDCD5] bg-[#F7F6F2] px-5 py-3 text-sm font-semibold text-[#111418] hover:border-[#111418]"
+              <a
+                href={siteConfig.contacts.parts.phoneHref}
+                className="inline-flex items-center gap-2 rounded border border-[#DEDCD5] bg-[#F7F6F2] px-5 py-3 text-sm font-semibold text-[#111418] hover:border-[#111418] tabular-nums"
               >
-                <Camera className="h-4 w-4" aria-hidden="true" />
-                <span>Send Part Photo</span>
-              </Link>
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                <span>Call {siteConfig.contacts.parts.phoneDisplay}</span>
+              </a>
             </div>
           </div>
 

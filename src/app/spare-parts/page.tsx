@@ -1,6 +1,6 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
-import { Camera } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 import { getPublicParts } from "@/data/parts";
 import { siteConfig } from "@/data/site";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -8,9 +8,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PartsCatalogueClient } from "@/components/PartsCatalogueClient";
 
 export const metadata = buildPageMetadata({
-  title: "Spare Parts Catalogue | Mini Excavator & Machinery Parts",
+  title: "Used Mini Excavator Spare Parts Malaysia",
   description:
-    "Browse mini excavator spare parts by category, part number, brand or condition. Hydraulic pumps, final drives, engines, undercarriage, cylinders and buckets from Batu Caves, Selangor.",
+    "Used original & replacement mini excavator spare parts in Batu Caves, Selangor. Hydraulic pumps, final drives, engines & tracks across Malaysia.",
   path: "/spare-parts/",
 });
 
@@ -33,13 +33,13 @@ export default function SparePartsPage() {
       <div className="flex flex-col justify-between gap-4 border-b border-[#D0D7E2] pb-6 lg:flex-row lg:items-end">
         <div className="max-w-3xl space-y-2">
           <p className="text-xs font-bold uppercase tracking-widest text-[#0B3B75]">
-            Parts Desk · {siteConfig.contacts.parts.contactName} ({siteConfig.contacts.parts.phoneDisplay})
+            Used &amp; Replacement Parts · {siteConfig.contacts.parts.contactName} ({siteConfig.contacts.parts.phoneDisplay})
           </p>
           <h1 className="font-display text-4xl font-extrabold uppercase tracking-tight text-[#111418] sm:text-5xl">
-            Mini Excavator &amp; Machinery Spare Parts
+            Used Mini Excavator &amp; Machinery Spare Parts
           </h1>
-          <p className="text-sm leading-relaxed text-[#525D6B] sm:text-base">
-            Used, reconditioned, and replacement spare parts with clear condition, fit verification, and direct quotation. {siteConfig.coverageStatements.partsEnquiryHeadline}
+          <p className="text-sm leading-relaxed text-[#374151] sm:text-base">
+            Used original dismantled components alongside new replacement parts from our Batu Caves yard. Most used parts are matched directly on our shelves—{siteConfig.coverageStatements.partsEnquiryHeadline}
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5 lg:shrink-0">
@@ -47,15 +47,17 @@ export default function SparePartsPage() {
             href="/excavator-parts-categories/"
             className="inline-flex shrink-0 items-center gap-2 rounded border border-[#0B3B75] bg-white px-4 py-3 text-xs font-bold uppercase tracking-wide text-[#0B3B75] hover:bg-[#F1F4F8]"
           >
-            <span>Parts &amp; Equipment Segregation</span>
+            <span>8 Spare Part Systems</span>
           </Link>
-          <Link
-            href="/find-my-part/"
-            className="inline-flex shrink-0 items-center gap-2 rounded bg-[#E0B422] px-4 py-3 text-xs font-bold uppercase tracking-wide text-[#111418] hover:bg-[#C89D18]"
+          <a
+            href={siteConfig.contacts.parts.whatsappBaseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-2 rounded bg-[#E0B422] px-5 py-3 text-xs font-bold uppercase tracking-wide text-[#111418] hover:bg-[#C89D18]"
           >
-            <Camera className="h-4 w-4" aria-hidden="true" />
-            <span>Send Photo to Identify Part</span>
-          </Link>
+            <MessageSquare className="h-4 w-4" aria-hidden="true" />
+            <span>WhatsApp Ah Ming</span>
+          </a>
         </div>
       </div>
 

@@ -37,10 +37,11 @@ export async function generateMetadata({
   }
 
   return buildPageMetadata({
-    title: `${machine.title} (${machine.stockId}) | Mini Excavator for Sale`,
-    description: `${formatMachineConditionLabel(machine.condition)} ${machine.make} ${machine.model} (${machine.tonnageClass}). Inspect in Batu Caves, Selangor.`,
+    title: `${machine.title} | For Sale Malaysia`,
+    description: `${formatMachineConditionLabel(machine.condition)} ${machine.title} (${machine.stockId}) at TSL Batu Caves, Selangor. WhatsApp Miss Tan (+60 16-216 1988) to inspect.`,
     path: `/machines/${machine.slug}/`,
     noIndex: machine.isSample,
+    imagePath: machine.images[0]?.src,
   });
 }
 
@@ -66,6 +67,7 @@ export default async function MachineDetailPage({
         "@type": "Product",
         name: machine.title,
         sku: machine.stockId,
+        image: machine.images.map((img) => `${SITE_URL}${img.src}`),
         brand: { "@type": "Brand", name: machine.make },
         model: machine.model,
         url: `${SITE_URL}/machines/${machine.slug}/`,
@@ -75,6 +77,16 @@ export default async function MachineDetailPage({
                 "@type": "Offer",
                 priceCurrency: "MYR",
                 price: machine.priceMYR,
+                itemCondition:
+                  machine.condition === "reconditioned"
+                    ? "https://schema.org/RefurbishedCondition"
+                    : "https://schema.org/UsedCondition",
+                availability:
+                  machine.availability === "available"
+                    ? "https://schema.org/InStock"
+                    : machine.availability === "sold"
+                    ? "https://schema.org/OutOfStock"
+                    : "https://schema.org/LimitedAvailability",
                 seller: {
                   "@type": "Organization",
                   name: siteConfig.legalName,

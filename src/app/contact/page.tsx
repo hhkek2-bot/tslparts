@@ -5,9 +5,9 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata = buildPageMetadata({
-  title: "Contact & Batu Caves Location | TSL Parts & Machinery",
+  title: "Contact & Batu Caves Yard Location",
   description:
-    "Contact Ah Ming for spare parts (+60 16-337 1616), Miss Tan for mini excavator sales (+60 16-216 1988), or TSL Office (+60 3-6188 6998) for repairs and rental.",
+    "WhatsApp Ah Ming for spare parts (+60 16-337 1616), Miss Tan for mini excavators (+60 16-216 1988), or TSL Office (+60 3-6188 6998) in Batu Caves, Selangor.",
   path: "/contact/",
 });
 

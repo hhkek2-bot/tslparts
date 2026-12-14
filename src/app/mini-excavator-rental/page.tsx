@@ -8,9 +8,9 @@ import { MediaFrame } from "@/components/MediaFrame";
 import { ServiceEnquiryClient } from "@/components/ServiceEnquiryClient";
 
 export const metadata = buildPageMetadata({
-  title: "Mini Excavator Rental | Availability & Job Enquiry",
+  title: "Mini Excavator Rental | Batu Caves & Selangor",
   description:
-    "Enquire about mini excavator rental availability from TSL Parts & Machinery in Batu Caves, Selangor. Share your job scope, site location and dates for a quotation.",
+    "Enquire about mini excavator rental availability from Batu Caves, Selangor. Call +60 3-6188 6998 with your job scope, site location and dates for a quote.",
   path: "/mini-excavator-rental/",
 });
 
