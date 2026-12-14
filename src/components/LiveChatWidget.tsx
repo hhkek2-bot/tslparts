@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { siteConfig } from "@/data/site";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 export function LiveChatWidget() {
   const [hasOpened, setHasOpened] = useState(false);
@@ -115,6 +116,9 @@ export function LiveChatWidget() {
   const handleOpen = () => {
     setHasOpened(true);
     setIsOpen(true);
+    trackAnalyticsEvent("live_chat_open", {
+      page_path: typeof window !== "undefined" ? window.location.pathname : "/",
+    });
     requestAnimationFrame(() => {
       syncViewportToEmbed(isMobile);
       iframeRef.current?.focus();

@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { LiveChatWidget } from "@/components/LiveChatWidget";
+import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 
 const barlow = Barlow({
   subsets: ["latin"],
@@ -62,6 +63,7 @@ export default function RootLayout({
             <Footer />
             <MobileStickyBar />
             <LiveChatWidget />
+            <AnalyticsScripts />
           </div>
         </QuoteTrayProvider>
       </body>
