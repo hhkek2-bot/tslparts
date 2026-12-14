@@ -59,7 +59,7 @@ export const verifiedParts: PartRecord[] = [
     images: [
       {
         src: "/images/tsl/live/part-hydraulic-motors.webp",
-        alt: "Hydraulic motors and replacement hydraulic components for mini excavators at TSL Batu Caves",
+        alt: "Used hydraulic motors, control valves and swing drives stocked at TSL Batu Caves",
       },
     ],
     identificationDetails:
@@ -96,11 +96,11 @@ export const verifiedParts: PartRecord[] = [
     images: [
       {
         src: "/images/tsl/live/part-diesel-engines-1.webp",
-        alt: "Diesel engines for mini excavators stocked at TSL Batu Caves",
+        alt: "Row of compact diesel engines stocked at TSL Batu Caves",
       },
       {
         src: "/images/tsl/live/part-diesel-engines-2.webp",
-        alt: "Additional compact diesel engine assemblies at TSL Parts & Machinery",
+        alt: "Used compact turbo diesel engine assembly at TSL Parts & Machinery",
       },
     ],
     identificationDetails:
@@ -131,7 +131,7 @@ export const verifiedParts: PartRecord[] = [
     images: [
       {
         src: "/images/tsl/live/part-undercarriage.webp",
-        alt: "Mini excavator undercarriage parts, track rollers, sprockets and final drives at TSL",
+        alt: "Used mini excavator final drives, sprockets and hydraulic drive lines at TSL",
       },
     ],
     identificationDetails:
@@ -177,7 +177,7 @@ export const verifiedParts: PartRecord[] = [
     images: [
       {
         src: "/images/tsl/live/part-rubber-track.webp",
-        alt: "Japan imported rubber tracks in multiple sizes for mini excavators at TSL",
+        alt: "Stacked rubber tracks in various sizes for mini excavators at TSL Batu Caves",
       },
     ],
     identificationDetails:

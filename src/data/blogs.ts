@@ -113,8 +113,8 @@ export const blogArticles: BlogArticle[] = [
     readTime: "3 min read",
     summary:
       "Understand the practical difference between used original components, reconditioned assemblies, and new replacement parts before approving a workshop quote.",
-    coverImage: "/images/tsl/part-final-drives.webp",
-    coverAlt: "Used excavator final drives, sprockets and track rollers at TSL yard",
+    coverImage: "/images/tsl/part-final-drives-floor.webp",
+    coverAlt: "Used excavator final drives and hydraulic motors stocked at TSL yard",
     sections: [
       {
         heading: "Used Original Parts",
@@ -147,8 +147,8 @@ export const blogArticles: BlogArticle[] = [
     readTime: "3 min read",
     summary:
       "Spot gear oil leaks, weak tracking on one side, and planetary wear early before a small seal failure turns into a full travel motor replacement.",
-    coverImage: "/images/tsl/live/part-hydraulic-motors.webp",
-    coverAlt: "Hydraulic travel motors and drive components for mini excavators",
+    coverImage: "/images/tsl/live/part-undercarriage.webp",
+    coverAlt: "Used mini excavator final drive travel motors with sprockets and hoses",
     sections: [
       {
         heading: "Catch Travel Drive Issues Early",
@@ -217,8 +217,8 @@ export const blogArticles: BlogArticle[] = [
     readTime: "2 min read",
     summary:
       "Save time on East Malaysia parts orders by confirming part fitment, weight/dimensions, and courier or freight options in one WhatsApp message.",
-    coverImage: "/images/tsl/yard-overview.webp",
-    coverAlt: "TSL Parts & Machinery yard at Batu Caves, Selangor",
+    coverImage: "/images/tsl/part-final-drives-cage.webp",
+    coverAlt: "Packed used excavator final drives and parts cage at TSL Batu Caves yard",
     sections: [
       {
         heading: "Prevent Costly Return Freight",
