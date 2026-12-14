@@ -146,6 +146,6 @@ export const siteConfig = {
   },
   languages: {
     active: "en",
-    planned: ["Bahasa Malaysia", "中文"],
+    supported: ["en", "ms", "zh"],
   },
 } as const;

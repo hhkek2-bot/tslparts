@@ -8,6 +8,8 @@ export interface PageMetaInput {
   noIndex?: boolean;
   absoluteTitle?: boolean;
   imagePath?: string;
+  locale?: "en_MY" | "ms_MY" | "zh_MY";
+  hreflangBase?: "" | "spare-parts" | "used-mini-excavators";
 }
 
 export function buildPageMetadata({
@@ -17,6 +19,8 @@ export function buildPageMetadata({
   noIndex = false,
   absoluteTitle = false,
   imagePath = "/images/tsl/hero-komatsu-mini.webp",
+  locale = "en_MY",
+  hreflangBase,
 }: PageMetaInput): Metadata {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const canonicalUrl = `${SITE_URL}${normalizedPath}`;
@@ -25,11 +29,23 @@ export function buildPageMetadata({
     ? imagePath
     : `${SITE_URL}${imagePath.startsWith("/") ? imagePath : `/${imagePath}`}`;
 
+  const suffix = hreflangBase ? `${hreflangBase}/` : "";
+  const languages =
+    hreflangBase !== undefined
+      ? {
+          "en-MY": `${SITE_URL}/${suffix}`,
+          "ms-MY": `${SITE_URL}/ms/${suffix}`,
+          "zh-Hans-MY": `${SITE_URL}/zh/${suffix}`,
+          "x-default": `${SITE_URL}/${suffix}`,
+        }
+      : undefined;
+
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
       canonical: canonicalUrl,
+      ...(languages ? { languages } : {}),
     },
     robots: shouldNoIndex
       ? {
@@ -46,7 +62,7 @@ export function buildPageMetadata({
       description,
       url: canonicalUrl,
       siteName: siteConfig.shortName,
-      locale: "en_MY",
+      locale,
       type: "website",
       images: [
         {

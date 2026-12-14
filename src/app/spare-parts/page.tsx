@@ -12,6 +12,7 @@ export const metadata = buildPageMetadata({
   description:
     "Used original & replacement mini excavator spare parts in Batu Caves, Selangor. Hydraulic pumps, final drives, engines & tracks across Malaysia.",
   path: "/spare-parts/",
+  hreflangBase: "spare-parts",
 });
 
 export default function SparePartsPage() {

@@ -105,6 +105,13 @@ export function Footer() {
             <p className="mt-4 text-xs text-[#94A3B8]">
               {siteConfig.coverageStatements.partsEnquiryHeadline}
             </p>
+            <p className="mt-3 flex flex-wrap gap-3 text-xs text-[#CBD2DC]">
+              <Link href="/" className="hover:text-white">English</Link>
+              <span>·</span>
+              <Link href="/ms/" className="hover:text-white">Bahasa Malaysia</Link>
+              <span>·</span>
+              <Link href="/zh/" className="hover:text-white">中文</Link>
+            </p>
           </div>
 
           {/* Minimal Direct Contacts */}

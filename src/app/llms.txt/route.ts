@@ -35,6 +35,8 @@ export async function GET() {
     `- Warranty & Returns: ${SITE_URL}/warranty-returns/`,
     `- About TSL: ${SITE_URL}/about/`,
     `- Contact: ${SITE_URL}/contact/`,
+    `- Bahasa Malaysia: ${SITE_URL}/ms/ | Spare Parts: ${SITE_URL}/ms/spare-parts/ | Mini Excavators: ${SITE_URL}/ms/used-mini-excavators/`,
+    `- Chinese (中文): ${SITE_URL}/zh/ | Spare Parts: ${SITE_URL}/zh/spare-parts/ | Mini Excavators: ${SITE_URL}/zh/used-mini-excavators/`,
     "",
     "## Spare Parts Categories",
     ...partCategories.map(

@@ -26,6 +26,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/warranty-returns/",
     "/about/",
     "/contact/",
+    "/ms/",
+    "/ms/spare-parts/",
+    "/ms/used-mini-excavators/",
+    "/zh/",
+    "/zh/spare-parts/",
+    "/zh/used-mini-excavators/",
   ];
 
   const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({

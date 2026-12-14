@@ -16,6 +16,7 @@ export const metadata = buildPageMetadata({
   description:
     "Used and reconditioned mini excavators for sale in Batu Caves, Selangor. WhatsApp Miss Tan (+60 16-216 1988) for current stock, yard inspection & delivery.",
   path: "/used-mini-excavators/",
+  hreflangBase: "used-mini-excavators",
 });
 
 export default function UsedMiniExcavatorsPage() {

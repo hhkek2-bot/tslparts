@@ -20,6 +20,7 @@ export const metadata = buildPageMetadata({
     "Malaysia's Batu Caves yard for used mini excavator spare parts & new replacements. Komatsu, Kubota, Yanmar & Hitachi parts—WhatsApp Ah Ming (+60 16-337 1616).",
   path: "/",
   absoluteTitle: true,
+  hreflangBase: "",
 });
 
 export default function HomePage() {
