@@ -105,13 +105,6 @@ export function Footer() {
             <p className="mt-4 text-xs text-[#94A3B8]">
               {siteConfig.coverageStatements.partsEnquiryHeadline}
             </p>
-            <p className="mt-3 flex flex-wrap gap-3 text-xs text-[#CBD2DC]">
-              <Link href="/" className="hover:text-white">English</Link>
-              <span>·</span>
-              <Link href="/ms/" className="hover:text-white">Bahasa Malaysia</Link>
-              <span>·</span>
-              <Link href="/zh/" className="hover:text-white">中文</Link>
-            </p>
           </div>
 
           {/* Minimal Direct Contacts */}
@@ -174,8 +167,21 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-6 text-xs text-[#94A3B8]">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-[#94A3B8] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.</p>
+          <div aria-label="Language options" className="flex flex-wrap items-center gap-3 text-[#CBD2DC]">
+            <Link href="/" className="transition-colors hover:text-[#E0B422]">
+              English
+            </Link>
+            <span className="text-[#525D6B]">·</span>
+            <Link href="/ms/" className="transition-colors hover:text-[#E0B422]">
+              Bahasa Malaysia
+            </Link>
+            <span className="text-[#525D6B]">·</span>
+            <Link href="/zh/" className="transition-colors hover:text-[#E0B422]">
+              中文
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

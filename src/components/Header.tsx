@@ -9,28 +9,17 @@ import { siteConfig } from "@/data/site";
 import { localizedContent } from "@/data/translations";
 import { useQuoteTray } from "./QuoteTrayProvider";
 
-function getLocaleTargets(pathname: string) {
-  const isMs = pathname === "/ms" || pathname.startsWith("/ms/");
-  const isZh = pathname === "/zh" || pathname.startsWith("/zh/");
-  const cleanBase = pathname.replace(/^\/(ms|zh)(?=\/|$)/, "") || "/";
-
-  let suffix = "";
-  if (cleanBase.startsWith("/spare-parts")) suffix = "spare-parts/";
-  else if (cleanBase.startsWith("/used-mini-excavators")) suffix = "used-mini-excavators/";
-
-  return {
-    activeLang: isMs ? "ms" : isZh ? "zh" : "en",
-    enHref: `/${suffix}`,
-    msHref: `/ms/${suffix}`,
-    zhHref: `/zh/${suffix}`,
-  } as const;
-}
-
 export function Header() {
   const pathname = usePathname() || "/";
   const [mobileOpen, setMobileOpen] = useState(false);
   const { items, setIsOpen } = useQuoteTray();
-  const { activeLang, enHref, msHref, zhHref } = getLocaleTargets(pathname);
+
+  const activeLang =
+    pathname === "/ms" || pathname.startsWith("/ms/")
+      ? "ms"
+      : pathname === "/zh" || pathname.startsWith("/zh/")
+        ? "zh"
+        : "en";
 
   const navItems =
     activeLang === "ms"
@@ -83,7 +72,7 @@ export function Header() {
           })}
         </nav>
 
-        {/* Minimal Right Actions: Subtle EN/BM/中文 Switch + Single Store CTA */}
+        {/* Minimal Right Action */}
         <div className="flex items-center gap-3">
           {items.length > 0 && (
             <button
@@ -95,38 +84,6 @@ export function Header() {
               List ({items.length})
             </button>
           )}
-
-          <div
-            aria-label="Language switcher"
-            className="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-[#525D6B]"
-          >
-            <Link
-              href={enHref}
-              className={`px-1 py-0.5 transition-colors ${
-                activeLang === "en" ? "text-[#0B3B75] underline decoration-[#E0B422] decoration-2 underline-offset-4" : "hover:text-[#111418]"
-              }`}
-            >
-              EN
-            </Link>
-            <span className="text-[#CBD2DC]">·</span>
-            <Link
-              href={msHref}
-              className={`px-1 py-0.5 transition-colors ${
-                activeLang === "ms" ? "text-[#0B3B75] underline decoration-[#E0B422] decoration-2 underline-offset-4" : "hover:text-[#111418]"
-              }`}
-            >
-              BM
-            </Link>
-            <span className="text-[#CBD2DC]">·</span>
-            <Link
-              href={zhHref}
-              className={`px-1 py-0.5 transition-colors ${
-                activeLang === "zh" ? "text-[#0B3B75] underline decoration-[#E0B422] decoration-2 underline-offset-4" : "hover:text-[#111418]"
-              }`}
-            >
-              中文
-            </Link>
-          </div>
 
           <a
             href={siteConfig.webstore.storeUrl}
@@ -165,31 +122,7 @@ export function Header() {
               </Link>
             ))}
 
-            <div className="flex items-center gap-4 border-t border-[#E2E6EC] py-3 text-sm font-semibold text-[#525D6B]">
-              <Link
-                href={enHref}
-                onClick={() => setMobileOpen(false)}
-                className={activeLang === "en" ? "text-[#0B3B75] underline" : ""}
-              >
-                English
-              </Link>
-              <Link
-                href={msHref}
-                onClick={() => setMobileOpen(false)}
-                className={activeLang === "ms" ? "text-[#0B3B75] underline" : ""}
-              >
-                Bahasa Malaysia
-              </Link>
-              <Link
-                href={zhHref}
-                onClick={() => setMobileOpen(false)}
-                className={activeLang === "zh" ? "text-[#0B3B75] underline" : ""}
-              >
-                中文
-              </Link>
-            </div>
-
-            <div className="pt-1">
+            <div className="pt-3">
               <a
                 href={siteConfig.webstore.storeUrl}
                 target="_blank"
