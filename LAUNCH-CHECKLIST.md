@@ -13,7 +13,7 @@
 - [ ] Operating hours (weekdays / Saturday / public holidays).
 - [ ] Exact Google Maps Place ID or coordinates if an embedded map is desired later.
 - [ ] Business registration number (SSM) if required on invoices / legal footer.
-- [ ] Dedicated repair & rental contact person / mobile WhatsApp if different from office `+60 3-6188 6998` / `kansai1966@hotmail.com`.
+- [ ] Dedicated repair & rental contact person / mobile WhatsApp if different from `kansai1966@hotmail.com` / Ah Ming / Miss Tan.
 - [ ] Optional domain email (e.g., `sales@tslparts.com`) forwarding to `kansai1966@hotmail.com`.
 
 ## 3. Real Photos & Inventory Upload

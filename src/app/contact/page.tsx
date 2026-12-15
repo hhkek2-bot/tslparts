@@ -7,7 +7,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 export const metadata = buildPageMetadata({
   title: "Contact & Batu Caves Yard Location",
   description:
-    "WhatsApp Ah Ming for spare parts (+60 16-337 1616), Miss Tan for mini excavators (+60 16-216 1988), or TSL Office (+60 3-6188 6998) in Batu Caves, Selangor.",
+    "WhatsApp Ah Ming for spare parts (+60 16-337 1616), Miss Tan for mini excavators (+60 16-216 1988), or email kansai1966@hotmail.com in Batu Caves.",
   path: "/contact/",
 });
 
@@ -111,26 +111,28 @@ export default function ContactPage() {
           <h2 className="mt-1 font-display text-2xl font-bold text-[#111418]">
             {siteConfig.contacts.office.contactName}
           </h2>
-          <p className="mt-1 text-lg font-bold text-[#111418]">
-            {siteConfig.contacts.office.phoneDisplay}
+          <p className="mt-1 text-base font-bold text-[#111418]">
+            {siteConfig.contacts.office.email}
           </p>
           <p className="mt-2 text-sm text-[#626A70]">
             {siteConfig.contacts.office.notes}
           </p>
           <div className="mt-auto pt-5 flex flex-col gap-2">
             <a
+              href={siteConfig.contacts.parts.whatsappBaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded bg-[#E0B422] px-4 py-2.5 text-sm font-bold text-[#111418] hover:bg-[#C89D18]"
+            >
+              <MessageSquare className="h-4 w-4" aria-hidden="true" />
+              <span>WhatsApp Ah Ming (Parts &amp; Repairs)</span>
+            </a>
+            <a
               href={siteConfig.contacts.office.emailHref}
               className="inline-flex items-center justify-center gap-2 rounded bg-[#F7F6F2] border border-[#DEDCD5] px-4 py-2.5 text-sm font-bold text-[#111418] hover:border-[#111418]"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               <span>Email {siteConfig.contacts.office.email}</span>
-            </a>
-            <a
-              href={siteConfig.contacts.office.phoneHref}
-              className="inline-flex items-center justify-center gap-2 rounded border border-[#DEDCD5] px-4 py-2.5 text-sm font-semibold text-[#111418] hover:border-[#111418]"
-            >
-              <Phone className="h-4 w-4" aria-hidden="true" />
-              <span>Call {siteConfig.contacts.office.phoneDisplay}</span>
             </a>
           </div>
         </div>

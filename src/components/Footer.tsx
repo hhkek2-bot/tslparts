@@ -153,11 +153,7 @@ export function Footer() {
               </div>
               <div>
                 <p className="font-semibold text-white">Office (Repairs &amp; Rental)</p>
-                <p className="mt-0.5 tabular-nums">
-                  <a href={siteConfig.contacts.office.phoneHref} className="hover:text-white">
-                    {siteConfig.contacts.office.phoneDisplay}
-                  </a>{" "}
-                  ·{" "}
+                <p className="mt-0.5">
                   <a href={siteConfig.contacts.office.emailHref} className="hover:text-white">
                     {siteConfig.contacts.office.email}
                   </a>

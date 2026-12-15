@@ -64,6 +64,11 @@ export function ServiceEnquiryClient({ mode }: ServiceEnquiryClientProps) {
       ? `${siteConfig.contacts.parts.whatsappBaseUrl}?text=${encodeURIComponent(body)}`
       : buildOfficeMailtoUrl(subject, body);
 
+  const whatsappDirectHref =
+    mode === "rental"
+      ? `${siteConfig.contacts.machines.whatsappBaseUrl}?text=${encodeURIComponent(body)}`
+      : `${siteConfig.contacts.parts.whatsappBaseUrl}?text=${encodeURIComponent(body)}`;
+
   return (
     <div className="rounded-md border border-[#DEDCD5] bg-white p-6 space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
@@ -184,11 +189,17 @@ export function ServiceEnquiryClient({ mode }: ServiceEnquiryClientProps) {
         ) : (
           <>
             <a
-              href={siteConfig.contacts.office.phoneHref}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded bg-[#E0B422] px-5 py-3 text-sm font-bold text-[#111418] hover:bg-[#C89D18] tabular-nums"
+              href={whatsappDirectHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded bg-[#E0B422] px-5 py-3 text-sm font-bold text-[#111418] hover:bg-[#C89D18]"
             >
-              <Phone className="h-4 w-4" aria-hidden="true" />
-              <span>Call TSL Office: {siteConfig.contacts.office.phoneDisplay}</span>
+              <MessageSquare className="h-4 w-4" aria-hidden="true" />
+              <span>
+                {mode === "rental"
+                  ? "WhatsApp Miss Tan (Rental)"
+                  : "WhatsApp Ah Ming (Repairs & Parts)"}
+              </span>
             </a>
             <a
               href={actionHref}
@@ -216,18 +227,16 @@ export function ServiceEnquiryClient({ mode }: ServiceEnquiryClientProps) {
           <a
             href={
               mode === "rental"
-                ? siteConfig.contacts.machines.whatsappBaseUrl
-                : siteConfig.contacts.parts.whatsappBaseUrl
+                ? siteConfig.contacts.machines.phoneHref
+                : siteConfig.contacts.parts.phoneHref
             }
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-semibold text-[#0B3B75] hover:underline"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#0B3B75] hover:underline tabular-nums"
           >
-            <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+            <Phone className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
               {mode === "rental"
-                ? `Prefer WhatsApp? Message Miss Tan (${siteConfig.contacts.machines.phoneDisplay})`
-                : `Need repair spare parts? WhatsApp Ah Ming (${siteConfig.contacts.parts.phoneDisplay})`}
+                ? `Call Miss Tan: ${siteConfig.contacts.machines.phoneDisplay}`
+                : `Call Ah Ming: ${siteConfig.contacts.parts.phoneDisplay}`}
             </span>
           </a>
         )}

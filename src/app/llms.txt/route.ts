@@ -17,7 +17,7 @@ export async function GET() {
     `- Address: ${siteConfig.address.full}`,
     `- Spare Parts Enquiries (Ah Ming): ${siteConfig.contacts.parts.phoneDisplay} | WhatsApp: ${siteConfig.contacts.parts.whatsappBaseUrl}`,
     `- Mini Excavator Sales (Miss Tan): ${siteConfig.contacts.machines.phoneDisplay} | WhatsApp: ${siteConfig.contacts.machines.whatsappBaseUrl}`,
-    `- Servicing, Repairs & Rental Office: ${siteConfig.contacts.office.phoneDisplay} | Email: ${siteConfig.contacts.office.email}`,
+    `- Servicing, Repairs & Rental Office Email: ${siteConfig.contacts.office.email}`,
     `- Facebook: ${siteConfig.social.facebookLabel}`,
     `- Online Webstore: ${siteConfig.webstore.storeUrl}`,
     `- TSL AI Assistant: ${siteConfig.webstore.aiAgentUrl}`,

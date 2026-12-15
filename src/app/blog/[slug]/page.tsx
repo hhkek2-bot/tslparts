@@ -180,13 +180,15 @@ export default async function BlogDetailPage({
               <span>WhatsApp {contact.contactName}</span>
             </a>
           )}
-          <a
-            href={contact.phoneHref}
-            className="inline-flex items-center gap-2 rounded border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 tabular-nums"
-          >
-            <Phone className="h-4 w-4" aria-hidden="true" />
-            <span>{contact.phoneDisplay}</span>
-          </a>
+          {contact.phoneHref && contact.phoneDisplay && (
+            <a
+              href={contact.phoneHref}
+              className="inline-flex items-center gap-2 rounded border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 tabular-nums"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              <span>{contact.phoneDisplay}</span>
+            </a>
+          )}
         </div>
       </section>
 

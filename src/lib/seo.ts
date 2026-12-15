@@ -95,7 +95,7 @@ export function buildLocalBusinessJsonLd() {
     priceRange: "$$",
     description:
       "Batu Caves, Selangor machinery yard supplying used original mini excavator spare parts alongside new replacement parts, used and reconditioned mini excavators, workshop repairs, and rental across Malaysia.",
-    telephone: siteConfig.contacts.office.phoneDisplay,
+    telephone: siteConfig.contacts.parts.phoneDisplay,
     email: siteConfig.contacts.office.email,
     sameAs: [siteConfig.webstore.storeUrl],
     address: {
@@ -139,7 +139,6 @@ export function buildLocalBusinessJsonLd() {
       {
         "@type": "ContactPoint",
         contactType: "Servicing, Repairs & Rental",
-        telephone: siteConfig.contacts.office.phoneDisplay,
         email: siteConfig.contacts.office.email,
         availableLanguage: ["English", "Malay", "Chinese"],
       },

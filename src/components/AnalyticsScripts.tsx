@@ -7,7 +7,7 @@ import { GA_MEASUREMENT_ID, trackAnalyticsEvent } from "@/lib/analytics";
 function classifyRecipient(href: string): string {
   if (href.includes("60163371616")) return "ah_ming_parts";
   if (href.includes("60162161988")) return "miss_tan_machines";
-  if (href.includes("60361886998") || href.includes("kansai1966")) return "tsl_office";
+  if (href.includes("kansai1966")) return "tsl_office";
   return "general";
 }
 

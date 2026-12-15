@@ -12,7 +12,7 @@
 - **Direct Contact Routing (Never Mix Recipients):**
   - **Spare Parts Enquiries:** `Ah Ming` · `+60 16-337 1616` · `https://wa.me/60163371616`
   - **Mini Excavator Sales:** `Miss Tan` · `+60 16-216 1988` · `https://wa.me/60162161988`
-  - **Servicing, Repairs & Rental:** `TSL Office` · `+60 3-6188 6998` · `kansai1966@hotmail.com`
+  - **Servicing, Repairs & Rental:** `TSL Office` · `kansai1966@hotmail.com` (plus WhatsApp Ah Ming `+60 16-337 1616` for repairs/parts & Miss Tan `+60 16-216 1988` for rental/machines)
 - **Coverage Separation Rule (Never Conflate These Four):**
   1. **Parts Delivery:** `"Parts enquiries welcome from across Malaysia, including Sabah and Sarawak."`
   2. **Machine Transport:** Low-loader / carrier transport arranged by quotation.

@@ -3,8 +3,8 @@ export interface ContactChannel {
   label: string;
   role: string;
   contactName: string;
-  phoneDisplay: string;
-  phoneHref: string;
+  phoneDisplay?: string;
+  phoneHref?: string;
   whatsappNumber?: string;
   whatsappBaseUrl?: string;
   email?: string;
@@ -82,8 +82,6 @@ export const siteConfig = {
       label: "Servicing, Repairs & Rental",
       role: "Workshop repairs, on-site checks & rental enquiries",
       contactName: "TSL Office",
-      phoneDisplay: "+60 3-6188 6998",
-      phoneHref: "tel:+60361886998",
       email: "kansai1966@hotmail.com",
       emailHref: "mailto:kansai1966@hotmail.com",
       notes: "For servicing, repairs, rental availability, and general office enquiries.",

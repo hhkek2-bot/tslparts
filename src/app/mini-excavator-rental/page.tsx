@@ -10,7 +10,7 @@ import { ServiceEnquiryClient } from "@/components/ServiceEnquiryClient";
 export const metadata = buildPageMetadata({
   title: "Mini Excavator Rental | Batu Caves & Selangor",
   description:
-    "Enquire about mini excavator rental availability from Batu Caves, Selangor. Call +60 3-6188 6998 with your job scope, site location and dates for a quote.",
+    "Enquire about mini excavator rental availability from Batu Caves, Selangor. WhatsApp Miss Tan (+60 16-216 1988) or email kansai1966@hotmail.com for a quote.",
   path: "/mini-excavator-rental/",
 });
 

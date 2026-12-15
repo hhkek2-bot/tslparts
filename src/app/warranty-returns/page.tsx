@@ -67,7 +67,7 @@ export default function WarrantyReturnsPage() {
             Need Clarification on an Item or Quotation?
           </p>
           <p className="mt-1 text-sm text-[#E2E8F0]">
-            Speak directly with Ah Ming (Parts: {siteConfig.contacts.parts.phoneDisplay}), Miss Tan (Machines: {siteConfig.contacts.machines.phoneDisplay}), or our office ({siteConfig.contacts.office.phoneDisplay}).
+            Speak directly with Ah Ming (Parts: {siteConfig.contacts.parts.phoneDisplay}), Miss Tan (Machines: {siteConfig.contacts.machines.phoneDisplay}), or email {siteConfig.contacts.office.email}.
           </p>
         </div>
         <Link
